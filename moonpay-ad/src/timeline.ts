@@ -17,11 +17,13 @@ export const BEATS = {
 } as const;
 
 // On-screen copy. All lines are MoonPay's own wording from moonpay.com.
+// Timed to match NARRATION.md.
 export const COPY = [
-  { from: s(3.6), to: s(7.6), lines: ['One account for', 'everything crypto.'] },
-  { from: s(9.0), to: s(13.4), lines: ['Any asset.', 'In seconds.'] },
-  { from: s(14.6), to: s(18.6), lines: ['Cash out.', 'On your terms.'] },
-  { from: s(19.8), to: s(24.4), lines: ['Say goodbye to', 'wallet addresses.'] },
+  { from: s(3.6), to: s(7.6), lines: ['Buy, sell, trade, and send', 'crypto from one place.'] },
+  { from: s(9.0), to: s(12.8), lines: ['Any asset.', 'In seconds.'] },
+  { from: s(14.0), to: s(16.8), lines: ['Paying the way', 'you already do.'] },
+  { from: s(17.6), to: s(20.4), lines: ['Trade assets.', 'No exchange needed.'] },
+  { from: s(21.0), to: s(24.8), lines: ['Say goodbye to', 'wallet addresses.'] },
 ] as const;
 
 // App screen script (frames)
