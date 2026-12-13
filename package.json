@@ -18,7 +18,13 @@
   },
   "homepage": "https://github.com/Cathelynnn/moonpaycontest#readme",
   "dependencies": {
-    "@moonpay/moonpay-js": "^0.7.6"
+    "@moonpay/moonpay-js": "^0.7.6",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "type": "module"
 }
