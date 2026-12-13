@@ -33,7 +33,9 @@ Pronunciation: **MoonPay** = "MOON-pay"; **MoonTags** = "MOON-tags".
 | 0:03.0 | **Low impact, "boom" with a tail** | Deep and soft, not cinematic-trailer loud. The phone appears. |
 | 0:03 – 0:25 | **Ambient music pad** | Slow warm chords, airy, with a gentle pulse from 0:08. |
 | 0:05.6 | **Screen wake shimmer** | A small glassy shimmer as the screen turns on. |
-| 0:09.6 – 0:11.0 | **Keypad taps ×4** | Tiny, crisp, glassy ticks, one per digit (1-0-0-0). |
+| 0:10.2 | **Quick-amount tap** | One crisp glassy tick as the $1,000 chip is tapped (card purchases start at $20, so the amount jumps straight from $0). |
+| 0:12.8 | **Next tap** | Small tick. |
+| 0:17.8 – 0:18.3 | **Keypad taps ×3** | 0 . 5 typed on the Swap screen. |
 | 0:11.4 | **Soft UI chime** | The "Next" button becomes active. |
 | 0:13.4 | **Sheet swipe** | Short soft whoosh as "Confirm order" slides up. |
 | 0:15.6 | **Confirm tap, metallic "tink"** | Premium, short. "Pay with card". |

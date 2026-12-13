@@ -19,27 +19,29 @@ export const BEATS = {
 // On-screen copy. All lines are MoonPay's own wording from moonpay.com.
 // Timed to match NARRATION.md.
 export const COPY = [
-  { from: s(3.6), to: s(7.6), lines: ['Buy, sell, trade, and send', 'crypto from one place.'] },
-  { from: s(9.0), to: s(12.8), lines: ['Any asset.', 'In seconds.'] },
-  { from: s(14.0), to: s(16.8), lines: ['Paying the way', 'you already do.'] },
-  { from: s(17.6), to: s(20.4), lines: ['Trade assets.', 'No exchange needed.'] },
-  { from: s(21.0), to: s(24.8), lines: ['Say goodbye to', 'wallet addresses.'] },
+  { from: s(3.4), to: s(7.8), lines: ['Buy, sell, trade, and send', 'crypto from one place.'], pos: 'bottom' },
+  { from: s(9.0), to: s(12.8), lines: ['Any asset.', 'In seconds.'], pos: 'top' },
+  { from: s(14.0), to: s(16.8), lines: ['Paying the way', 'you already do.'], pos: 'bottom' },
+  { from: s(17.6), to: s(20.4), lines: ['Trade assets.', 'No exchange needed.'], pos: 'bottom' },
+  { from: s(21.0), to: s(24.8), lines: ['Say goodbye to', 'wallet addresses.'], pos: 'bottom' },
 ] as const;
 
-// App screen script (frames)
+// App screen script (frames). Kept in sync with the SFX cues in scripts/make_audio.py.
 export const SCREEN = {
-  wake: [s(5.6), s(6.4)],
-  // Buy: digits typed on the keypad
-  buyKeys: [
-    { at: s(9.6), key: '1', value: '1' },
-    { at: s(10.1), key: '0', value: '10' },
-    { at: s(10.5), key: '0', value: '100' },
-    { at: s(10.9), key: '0', value: '1000' },
-  ],
+  wake: [s(5.4), s(6.2)],
+  // The $1,000 quick-amount chip is tapped (card purchases start at $20, so the
+  // amount never passes through values below the minimum).
+  buyChip: s(10.2),
   buyNextActive: s(11.4),
-  toSell: s(14.0),
-  sellTyped: s(15.2),
-  toSend: s(19.0),
-  sendTyped: s(20.0),
-  sleep: [s(25.4), s(26.4)],
+  nextPress: s(12.8),
+  sheetIn: [s(13.2), s(13.8)],
+  payPress: s(15.6),
+  toSwap: [s(16.8), s(17.4)],
+  swapKeys: [
+    { at: s(17.8), key: '0', value: '0' },
+    { at: s(18.05), key: '.', value: '0.' },
+    { at: s(18.3), key: '5', value: '0.5' },
+  ],
+  swapQuote: s(18.6),
+  sleep: [s(25.2), s(25.8)],
 } as const;

@@ -313,8 +313,10 @@ def build():
     place(sfx, impact(3.2, 80, 38, 0.9), 2.98, gain=0.55)
     place(sfx, shimmer(2.0, 2600, 8000, 16, 0.55, seed=11), 5.55, gain=0.20)
 
-    for at, f in [(9.6, 3300), (10.1, 3450), (10.5, 3380), (10.9, 3520)]:
-        place(sfx, tick(f, f * 1.53), at, gain=0.16, pan=0.12)
+    place(sfx, tick(3400, 5200), 10.2, gain=0.2, pan=0.15)  # $1,000 chip tap
+    place(sfx, tick(3300, 5050), 12.8, gain=0.14)  # Next
+    for at, f in [(17.8, 3350), (18.05, 3480), (18.3, 3400)]:  # swap keypad 0 . 5
+        place(sfx, tick(f, f * 1.53), at, gain=0.13, pan=0.1)
 
     place(sfx, bell(1318.5, 1.8, 0.6) * 0.7, 11.4, gain=0.12)  # E6
     place(sfx, bell(1975.5, 1.8, 0.5) * 0.5, 11.46, gain=0.10)  # B6
