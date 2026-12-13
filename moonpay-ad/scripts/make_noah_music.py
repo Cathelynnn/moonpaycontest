@@ -1,14 +1,15 @@
 """Synthesize the music bed for the NOAH "Welcome to The Nest" video.
 
 Everything is generated from scratch with numpy (no samples, no licensed music).
-Playful sci-fi / lo-fi synth, 100 BPM, 45 s, laid out against the scene plan:
+Playful sci-fi / lo-fi synth, 100 BPM, 80 s, laid out against the scene plan
+(section times are the constants below):
 
-  0-6   lore      : mysterious pad + sparkle, no drums
-  6-12  crew      : soft kick/hat enters, arp starts
-  12-18 portal    : riser, drop-out at the fall (13.2), groove kicks in at landing (14)
-  18-36 main      : full lo-fi groove (Scout / Games / Gallery)
-  36-39 TV        : filtered, drums thin out (mystery)
-  39-45 end card  : warm swell, final chord rings out
+  lore      : mysterious pad + sparkle, no drums
+  crew      : soft kick/hat enters, arp starts
+  portal    : riser, drop-out during the fall, groove kicks in at the landing
+  main      : full lo-fi groove (Scout / Games / Gallery)
+  TV        : filtered, drums thin out (mystery)
+  end card  : warm swell, final chord rings out
 
 Usage (from moonpay-ad/):  python3 scripts/make_noah_music.py
 Output: public/noah/music.wav (48 kHz stereo)
@@ -19,7 +20,9 @@ import subprocess
 import numpy as np
 
 SR = 48000
-DUR = 45.0
+DUR = 80.0
+# section times (s), must match src/noah/video/timeline.ts
+CREW, ARP0, RISE, FALL, LAND, TV, END = 10.6, 11.8, 20.0, 21.4, 22.5, 65.3, 69.2
 N = int(SR * DUR)
 BPM = 100
 BEAT = 60 / BPM
@@ -175,56 +178,50 @@ low = np.zeros((N, 2))
 drums = np.zeros((N, 2))
 fx = np.zeros((N, 2))
 
-n_bars = int(np.ceil(DUR / BAR))
+n_bars = int(np.ceil(END / BAR))
 for b in range(n_bars):
     t0 = b * BAR
+    if t0 >= END:
+        break
     root, notes = CHORDS[b % 4]
-    end_card = t0 >= 39 - 0.01
-    if end_card:
-        root, notes = 36, [55, 60, 64, 67, 71, 74]  # big Cmaj9 to finish
     # pad: always (bed of the whole piece)
-    pd = BAR + 0.6 if not end_card else DUR - t0
+    pd = min(BAR + 0.6, END - t0 + 0.5)
     place(pads, pad_note([midi(m) for m in notes[:4]], pd), t0, 0.5, pan=-0.2)
     place(pads, pad_note([midi(m + 12) for m in notes[2:]], pd), t0, 0.22, pan=0.3)
 
     # e-piano comping from the crew section on
-    if 6 <= t0 < 39:
+    if CREW <= t0:
         for k, beat in enumerate((0, 1.5, 2.5)):
+            at = t0 + beat * BEAT
+            if at >= END - 0.2 or FALL <= at < LAND:
+                continue
             vel = (1.0, 0.7, 0.8)[k]
             for j, m in enumerate(notes[1:]):
-                place(keys, epiano(midi(m), BEAT * 1.4, vel), t0 + beat * BEAT + j * 0.012, 0.11,
-                      pan=-0.3 + j * 0.15)
-    if end_card:
-        for j, m in enumerate(notes):
-            place(keys, epiano(midi(m), 5.5, 1.0), t0 + j * 0.05, 0.14, pan=-0.4 + j * 0.16)
+                place(keys, epiano(midi(m), BEAT * 1.4, vel), at + j * 0.012, 0.11, pan=-0.3 + j * 0.15)
 
     # arpeggio 8ths
-    if 7.2 <= t0 < 39 and not (12.6 <= t0 < 14.0):
-        for s in range(8):
-            at = t0 + s * BEAT / 2
-            if 13.0 < at < 14.0:
-                continue
-            m = notes[ARP[s] % len(notes)] + 12
-            place(arp, pluck(midi(m)), at, 0.16, pan=0.45 if s % 2 else -0.45)
+    for s in range(8):
+        at = t0 + s * BEAT / 2
+        if at < ARP0 or at >= END or FALL - 0.4 <= at < LAND:
+            continue
+        m = notes[ARP[s] % len(notes)] + 12
+        place(arp, pluck(midi(m)), at, 0.16, pan=0.45 if s % 2 else -0.45)
 
     # bass from landing on
-    if 14.0 <= t0 + BAR and t0 < 39:
-        for beat, dur in ((0, 1.4), (1.5, 0.45), (2, 1.0), (3.5, 0.45)):
-            at = t0 + beat * BEAT
-            if at < 14.0 or at >= 39:
-                continue
-            f = midi(root) * (2 if beat == 3.5 else 1)
-            place(low, bass(f, dur * BEAT), at, 0.42)
-    if end_card:
-        place(low, bass(midi(36), DUR - t0), t0, 0.45)
+    for beat, dur in ((0, 1.4), (1.5, 0.45), (2, 1.0), (3.5, 0.45)):
+        at = t0 + beat * BEAT
+        if at < LAND or at >= END:
+            continue
+        f = midi(root) * (2 if beat == 3.5 else 1)
+        place(low, bass(f, min(dur * BEAT, END - at)), at, 0.42)
 
     # drums
     for s in range(16):
         at = t0 + s * BEAT / 4
-        if at >= 39 or 13.0 <= at < 14.0:
+        if at >= END or FALL <= at < LAND:
             continue
-        full = 14.0 <= at < 36.0
-        thin = 6.0 <= at < 14.0 or 36.0 <= at < 39.0
+        full = LAND <= at < TV
+        thin = CREW <= at < FALL or TV <= at < END
         if not (full or thin):
             continue
         swing = 0.035 if s % 2 else 0.0
@@ -233,39 +230,48 @@ for b in range(n_bars):
         if full and s in (4, 12):
             place(drums, snare(), at + swing, 0.42, pan=0.05)
         if s % 2 == 0 and (full or s % 4 == 2):
-            place(drums, hat(open_=(s == 14 and full)), at + swing, 0.5 if full else 0.3,
-                  pan=0.25)
+            place(drums, hat(open_=(s == 14 and full)), at + swing, 0.5 if full else 0.3, pan=0.25)
 
-# sparkles in the lore intro + crew stingers
-for i, at in enumerate(np.arange(0.4, 6.0, BEAT * 1.5)):
+# end card: big Cmaj9 that rings out
+notes = [55, 60, 64, 67, 71, 74]
+place(pads, pad_note([midi(m) for m in notes[:4]], DUR - END), END, 0.55, pan=-0.2)
+place(pads, pad_note([midi(m + 12) for m in notes[2:]], DUR - END), END, 0.25, pan=0.3)
+for j, m in enumerate(notes):
+    place(keys, epiano(midi(m), 6.5, 1.0), END + j * 0.05, 0.14, pan=-0.4 + j * 0.16)
+place(low, bass(midi(36), DUR - END), END, 0.45)
+# gentle sparkle arpeggio over the end card
+for i, at in enumerate(np.arange(END + 0.6, DUR - 2.5, BEAT)):
+    place(fx, sparkle(midi([84, 88, 91, 95, 91, 88][i % 6])), at, 0.08, pan=np.sin(i) * 0.6)
+
+# sparkles in the lore intro
+for i, at in enumerate(np.arange(0.4, CREW - 0.2, BEAT * 1.5)):
     place(fx, sparkle(midi([84, 88, 91, 86, 93, 89, 96][i % 7])), at, 0.12, pan=np.sin(i) * 0.6)
 
-# portal riser 12 -> 13.2, then breath, then landing hit at 14
-n = int(1.4 * SR)
-t = tax(n)
+# portal riser into the fall, then breath, then landing hit
+n = int((FALL - RISE) * SR)
 rise = sweep_lp(rng.standard_normal(n), np.linspace(300, 9000, n)) * np.linspace(0, 1, n) ** 2
 rise += np.sin(2 * np.pi * np.cumsum(np.linspace(110, 880, n)) / SR) * np.linspace(0, 0.35, n)
-place(fx, rise * 0.35, 11.85)
+place(fx, rise * 0.35, RISE)
 n = int(2.5 * SR)
 t = tax(n)
-place(fx, (np.sin(2 * np.pi * 55 * t) * np.exp(-t * 2.2)) * 0.5, 14.0)
+place(fx, (np.sin(2 * np.pi * 55 * t) * np.exp(-t * 2.2)) * 0.5, LAND)
 
-# end swell (reverse-cymbal-ish) into 39
+# swell into the end card
 n = int(2.0 * SR)
 swell = highpass(rng.standard_normal(n), 3000) * np.linspace(0, 1, n) ** 3
-place(fx, swell * 0.25, 37.0)
+place(fx, swell * 0.25, END - 2.0)
 
 # vinyl crackle, very light
 crackle = np.zeros(N)
-idx = rng.integers(0, N, 2600)
+idx = rng.integers(0, N, int(58 * DUR))
 crackle[idx] = rng.uniform(-1, 1, len(idx))
 crackle = highpass(lowpass(crackle, 6000), 900) * 0.35
 fx += np.stack([crackle, np.roll(crackle, 371)], 1) * 0.5
 
 # ------------------------------------------------------------ mix
 # filter automation: closed in lore + TV section, open in the main groove
-fc = curve([(0, 1400), (6, 2200), (12, 3000), (13.2, 900), (14, 9000),
-            (36, 9000), (36.4, 1500), (39, 1500), (39.3, 12000), (45, 12000)])
+fc = curve([(0, 1400), (CREW, 2200), (RISE, 3000), (FALL, 900), (LAND, 9000),
+            (TV, 9000), (TV + 0.4, 1500), (END, 1500), (END + 0.3, 12000), (DUR, 12000)])
 music_body = keys + arp + low
 for c in range(2):
     music_body[:, c] = sweep_lp(music_body[:, c], fc)
@@ -275,7 +281,7 @@ pump = np.ones(N)
 for b in range(n_bars):
     for s in (0, 10, 7):
         at = b * BAR + s * BEAT / 4
-        if 14.0 <= at < 36.0:
+        if LAND <= at < TV:
             i = int(at * SR)
             m = int(0.35 * SR)
             j = min(N, i + m)
@@ -296,7 +302,7 @@ for c in range(2):
 mix += wet * 0.22
 
 # master: fade out tail, soft clip
-master = curve([(0, 0), (0.3, 1), (42.5, 1), (45, 0)])
+master = curve([(0, 0), (0.3, 1), (DUR - 2.5, 1), (DUR, 0)])
 mix *= master[:, None]
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix /= np.max(np.abs(mix)) / 0.89
