@@ -1,8 +1,8 @@
 import React from 'react';
 import { Img, staticFile } from 'remotion';
-import { blinkAt, Character } from './Character';
+import { blinkAt, idle, Puppet } from './Puppet2';
 import { SC, talkAmp, wordAt } from './timeline';
-import { C, Floor, SpaceBg, Sparkles, TITLE, UI, io, pop } from './ui';
+import { C, Floor, Grade, SpaceBg, Sparkles, Spores, TITLE, UI, camAt, camLayer, io, pop } from './ui';
 
 const ONE = wordAt('17_noah', 0);
 const STAY = wordAt('18_donny', 4);
@@ -10,15 +10,28 @@ const CARD = SC.card;
 
 export const SceneEnd: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const lt = t - SC.end;
-  const breathe = (s: number) => 1 + 0.012 * Math.sin(t * 2.4 + s);
+  const di = idle(t, 0);
+  const ni = idle(t, 6);
+  const cam = camAt(t, [
+    { at: SC.end, x: 960, y: 560, z: 1.0 },
+    { at: ONE - 0.05, x: 1150, y: 700, z: 1.7, cut: true },
+    { at: wordAt('18_donny', 0) - 0.08, x: 800, y: 650, z: 1.7, cut: true },
+    { at: STAY + 0.45, x: 960, y: 600, z: 1.1, dur: 0.6 },
+    { at: CARD - 0.2, x: 960, y: 560, z: 1.0, dur: 0.8 },
+  ]);
   const open = io(t, ONE - 0.1, ONE + 0.3) * io(t, ONE + 2.6, ONE + 3.0, 1, 0);
   const chill = io(t, STAY - 0.2, STAY + 0.3);
   const happy = t > STAY + 0.5 && t < STAY + 1.4 ? Math.sin(((t - STAY - 0.5) / 0.45) * Math.PI) : 0;
   const card = io(t, CARD, CARD + 0.6);
 
   return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
-      <SpaceBg t={t} />
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: C.ink }}>
+      <div style={camLayer(cam, 0.3)}>
+        <div style={{ position: 'absolute', left: -700, top: -500, width: 3320, height: 2080 }}>
+          <SpaceBg t={t} />
+        </div>
+      </div>
+      <div style={camLayer(cam, 0.6)}>
       <div
         style={{
           position: 'absolute',
@@ -35,32 +48,43 @@ export const SceneEnd: React.FC<{ t: number; frame: number }> = ({ t, frame }) =
       >
         <Img src={staticFile('noah/art/banner.jpg')} style={{ position: 'absolute', left: -808, top: -3, width: 1526, height: 509 }} />
       </div>
+      </div>
+      <div style={camLayer(cam, 1)}>
       <Floor y={1040} />
-
-      <Character
+      <Puppet
         who="donny"
         x={720}
         y={1040}
         height={600}
-        armL={6 + 3 * Math.sin(t * 2) + 6 * chill}
-        armR={6 + 3 * Math.sin(t * 2 + 1) + 6 * chill}
-        lean={-3 * chill + 1.5 * Math.sin(t * 1.1)}
-        squash={breathe(0)}
+        armL={{ sh: 6 + di.arm + 20 * chill, el: 10 + 85 * chill }}
+        armR={{ sh: 6 - di.arm + 20 * chill, el: 10 + 85 * chill }}
+        head={di.head + 7 * chill}
+        lean={-3 * chill + di.lean}
+        squash={di.squash}
         talk={talkAmp('donny', t)}
+        mood={chill > 0.5 ? 'happy' : 'neutral'}
+        blink={0}
+        rim="rgba(53,232,255,0.8)"
       />
-      <Character
+      <Puppet
         who="noah"
         x={1230}
         y={1040 - Math.max(0, happy) * 55}
         height={520}
-        armL={6 + 4 * Math.sin(t * 2.3) + 115 * open + 150 * Math.max(0, happy)}
-        armR={6 + 4 * Math.sin(t * 2.3 + 1) + 115 * open + 150 * Math.max(0, happy)}
-        lean={1.5 * Math.sin(t * 1.3)}
-        squash={breathe(1)}
+        armL={{ sh: 6 + ni.arm + 110 * open + 140 * Math.max(0, happy), el: 8 - 30 * open - 20 * Math.max(0, happy) }}
+        armR={{ sh: 6 - ni.arm + 110 * open + 140 * Math.max(0, happy), el: 8 - 30 * open - 20 * Math.max(0, happy) }}
+        head={ni.head + 5 * open}
+        lean={ni.lean}
+        squash={ni.squash}
         talk={talkAmp('noah', t)}
         blink={blinkAt(frame, 6)}
+        mood={happy > 0 || open > 0.5 ? 'grin' : 'happy'}
+        rim="rgba(182,255,59,0.85)"
       />
       <Sparkles t={t} at={STAY + 0.5} x={1230} y={700} n={22} seed="st" />
+      </div>
+      <Spores t={t} seed="espore" />
+      <Grade />
 
       {/* end card */}
       {card > 0 ? (

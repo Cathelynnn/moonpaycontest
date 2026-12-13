@@ -1,9 +1,9 @@
 import React from 'react';
 import { Easing, Img, staticFile } from 'remotion';
-import { blinkAt, Character } from './Character';
+import { blinkAt, idle, Puppet } from './Puppet2';
 import { DONNY_X, NOAH_X } from './SceneScout';
 import { SC, talkAmp, wordAt } from './timeline';
-import { C, Floor, Sparkles, Stars, TITLE, UI, addShake, io, pop, shake } from './ui';
+import { C, Floor, Grade, Sparkles, Spores, Stars, TITLE, UI, addShake, camAt, camLayer, io, pop, shake } from './ui';
 
 const ENTER = SC.gallery;
 const INSIDE = ENTER + 0.75;
@@ -74,7 +74,15 @@ export const SceneGallery: React.FC<{ t: number; frame: number }> = ({ t, frame 
   const camT = `translate(${960 - fx * s}px, ${520 - fy * s}px) scale(${s})`;
   const enterK = io(t, ENTER, INSIDE, 0, 1, Easing.in(Easing.cubic));
   const tvK = io(t, T_TV - 0.1, T_TV + 0.5);
-  const breathe = (sd: number) => 1 + 0.012 * Math.sin(t * 2.4 + sd);
+  const di = idle(t, 0);
+  const ni = idle(t, 5);
+  const scam = camAt(t, [
+    { at: INSIDE, x: 960, y: 540, z: 1.0 },
+    { at: T_LAUGH - 0.05, x: DONNY_X + 160, y: 600, z: 1.75, cut: true },
+    { at: T_ONE - 0.1, x: 900, y: 560, z: 1.0, cut: true },
+    { at: wordAt('16_noah', 0) - 0.08, x: NOAH_X - 160, y: 660, z: 1.85, cut: true },
+    { at: T_SOON - 0.1, x: 960, y: 520, z: 1.05, cut: true },
+  ]);
 
   // Donny: reads (leans in), laughs, points at the TV
   const read = io(t, T_READ - 0.2, T_READ + 0.2) * io(t, T_DEV, T_DEV + 0.4, 1, 0);
@@ -108,9 +116,11 @@ export const SceneGallery: React.FC<{ t: number; frame: number }> = ({ t, frame 
       ) : null}
 
       {t >= INSIDE - 0.05 ? (
-        <div style={{ position: 'absolute', inset: 0, transform: `translate(${sk.x}px, ${sk.y}px)` }}>
+        <div style={{ position: 'absolute', inset: 0 }}>
+          <div style={camLayer(scam, 0.6, sk)}>
           {/* gallery wall (camera) */}
-          <div style={{ position: 'absolute', inset: 0, opacity: 1 - tvK }}>
+          <div style={{ position: 'absolute', inset: -300, opacity: 1 - tvK }}>
+           <div style={{ position: 'absolute', left: 300, top: 300, width: 1920, height: 1080 }}>
             <div style={{ position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: camT }}>
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(#1c0835, #2b0d4d 70%, #12061f 82%, #0a0414)' }} />
               {[0, 1, 2, 3, 4, 5, 6].map((i) => (
@@ -137,7 +147,7 @@ export const SceneGallery: React.FC<{ t: number; frame: number }> = ({ t, frame 
               <Frame x={1470} y={110} w={340} h={425} src="noah/art/degen-court.jpg" col={C.magenta} />
               <div style={{ position: 'absolute', left: 0, right: 0, top: 880, height: 200, background: 'linear-gradient(rgba(138,44,255,0.25), transparent)' }} />
               {/* title */}
-              <div style={{ position: 'absolute', left: 70, top: 60, width: 600 }}>
+              <div style={{ position: 'absolute', left: 70, top: 60, width: 600, opacity: io(t, T_READ - 0.4, T_READ - 0.1, 1, 0) + io(t, T_LAUGH + 0.6, T_LAUGH + 1.0) }}>
                 <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 21, letterSpacing: 4, color: C.cyan, opacity: io(t, T_TITLE, T_TITLE + 0.3) }}>
                   ORIGINAL ART · OPEN TO EVERYONE
                 </div>
@@ -166,10 +176,11 @@ export const SceneGallery: React.FC<{ t: number; frame: number }> = ({ t, frame 
             </div>
           </div>
 
+          </div>
           {/* NOAH TV */}
           {tvK > 0 ? (
             <div style={{ position: 'absolute', inset: 0, opacity: tvK }}>
-              <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(55% 55% at 50% 45%, #2a0d4a, #07030f 75%)' }} />
+              <div style={{ position: 'absolute', inset: -600, background: 'radial-gradient(35% 35% at 50% 45%, #2a0d4a, #07030f 75%)' }} />
               <Stars t={t} n={60} seed="tv" />
               <div style={{ position: 'absolute', left: 960 - 380, top: 150, width: 760, height: 560, transform: `scale(${0.85 + 0.15 * tvK})` }}>
                 <svg width={760} height={620} style={{ position: 'absolute', left: 0, top: -90 }}>
@@ -244,30 +255,41 @@ export const SceneGallery: React.FC<{ t: number; frame: number }> = ({ t, frame 
             </div>
           ) : null}
 
+          </div>
+          <div style={camLayer(scam, 1, sk)}>
           <Floor y={1040} />
-          <Character
+          <Puppet
             who="donny"
             x={DONNY_X}
-            y={1040 - (laugh > 0 ? Math.abs(Math.sin((t - T_LAUGH) * 9)) * 22 * laugh : 0)}
+            y={1040 - (laugh > 0 ? Math.abs(Math.sin((t - T_LAUGH) * 9)) * 26 * laugh : 0)}
             height={620}
-            armL={6 + 3 * Math.sin(t * 2) + 40 * laugh}
-            armR={6 + 3 * Math.sin(t * 2 + 1) + 40 * laugh + 84 * point}
-            lean={4 * read + 5 * laugh * Math.sin((t - T_LAUGH) * 9) + 1.5 * Math.sin(t * 1.1)}
-            squash={breathe(0) * (1 - 0.04 * laugh * Math.abs(Math.sin((t - T_LAUGH) * 9)))}
+            armL={{ sh: 6 + di.arm + 20 * laugh, el: 10 + 80 * laugh }}
+            armR={{ sh: 6 - di.arm + 20 * laugh * (1 - point) + 84 * point, el: 10 + 80 * laugh * (1 - point) }}
+            head={di.head + 6 * read + 8 * laugh * Math.sin((t - T_LAUGH) * 9) - 6 * point}
+            lean={4 * read + 6 * laugh * Math.sin((t - T_LAUGH) * 9) + di.lean}
+            squash={di.squash * (1 - 0.04 * laugh * Math.abs(Math.sin((t - T_LAUGH) * 9)))}
             talk={talkAmp('donny', t)}
+            mood={laugh > 0.3 ? 'grin' : read > 0.3 ? 'happy' : point > 0.3 ? 'surprised' : 'neutral'}
+            rim="rgba(255,63,210,0.8)"
           />
-          <Character
+          <Puppet
             who="noah"
             x={NOAH_X}
             y={1040}
             height={540}
-            armL={6 + 4 * Math.sin(t * 2.3) + 95 * present + 60 * smug}
-            armR={6 + 4 * Math.sin(t * 2.3 + 1) + 20 * smug}
-            lean={-6 * whisper + 3 * smug + 1.5 * Math.sin(t * 1.3)}
-            squash={breathe(1)}
+            armL={{ sh: 6 + ni.arm + 90 * present + 20 * smug, el: 8 - 10 * present + 95 * smug }}
+            armR={{ sh: 6 - ni.arm + 20 * smug, el: 8 + 95 * smug + 60 * whisper }}
+            head={ni.head + 8 * smug - 8 * whisper}
+            lean={-7 * whisper + 3 * smug + ni.lean}
+            squash={ni.squash}
             talk={talkAmp('noah', t)}
             blink={blinkAt(frame, 5)}
+            mood={smug > 0.3 || whisper > 0.3 ? 'smug' : present > 0.3 ? 'happy' : 'neutral'}
+            rim="rgba(182,255,59,0.85)"
           />
+          </div>
+          <Spores t={t} seed="galspore" />
+          <Grade />
           <Sparkles t={t} at={T_SOON} x={960} y={420} n={20} spread={460} color={C.magenta} seed="soon" />
         </div>
       ) : null}

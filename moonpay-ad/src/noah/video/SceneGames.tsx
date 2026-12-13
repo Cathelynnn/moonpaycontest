@@ -1,9 +1,9 @@
 import React from 'react';
 import { Easing, Img, random, staticFile } from 'remotion';
-import { blinkAt, Character } from './Character';
+import { blinkAt, idle, Puppet } from './Puppet2';
 import { DONNY_X, NOAH_X } from './SceneScout';
 import { talkAmp, wordAt } from './timeline';
-import { C, Floor, SpaceBg, Sparkles, TITLE, addShake, io, pop, shake } from './ui';
+import { C, Floor, Grade, Shot, SpaceBg, Sparkles, Spores, TITLE, addShake, camAt, camLayer, io, pop, shake } from './ui';
 
 const W07 = 42.4;
 const NOPE = wordAt('08_noah', 0);
@@ -38,7 +38,7 @@ const Coin: React.FC<{ t: number; at: number; i: number }> = ({ t, at, i }) => {
         const a = -Math.PI / 2 + (random(`c${i}${k}`) - 0.5) * 2.2;
         const v = 420 + random(`v${i}${k}`) * 300;
         const x = 960 + Math.cos(a) * v * lt;
-        const y = 600 + i * 104 + Math.sin(a) * v * lt + 900 * lt * lt;
+        const y = 650 + i * 104 + Math.sin(a) * v * lt + 900 * lt * lt;
         return (
           <div
             key={k}
@@ -61,9 +61,19 @@ const Coin: React.FC<{ t: number; at: number; i: number }> = ({ t, at, i }) => {
   );
 };
 
+const SHOTS: Shot[] = [
+  { at: 42.3, x: 560, y: 600, z: 1.7 },
+  { at: NOPE - 0.08, x: 1400, y: 660, z: 1.7, cut: true },
+  { at: BADGES[0].at - 0.1, x: 960, y: 560, z: 1.0, cut: true },
+  { at: GAMES_IN - 0.05, x: 960, y: 500, z: 1.05, cut: true },
+  { at: FIRE - 0.05, x: 470, y: 600, z: 1.75, cut: true },
+];
+
 export const SceneGames: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  const cam = camAt(t, SHOTS);
+  const di = idle(t, 0);
+  const ni = idle(t, 4);
   const sk = addShake(shake(t, NOPE, 16, 0.4), ...WORDS.map((w) => shake(t, w.at, 8, 0.25)));
-  const breathe = (s: number) => 1 + 0.012 * Math.sin(t * 2.4 + s);
   const walletP = pop(t, W07 + 1.0, 0.5);
   const walletOut = io(t, GAMES_IN - 0.4, GAMES_IN, 0, 1, Easing.in(Easing.cubic));
   const xP = pop(t, NOPE - 0.05, 0.35);
@@ -82,9 +92,13 @@ export const SceneGames: React.FC<{ t: number; frame: number }> = ({ t, frame })
   const cheer = io(t, WORDS[0].at - 0.1, WORDS[0].at + 0.1) * io(t, WORDS[2].at + 1.0, WORDS[2].at + 1.4, 1, 0);
 
   return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', inset: 0, transform: `translate(${sk.x}px, ${sk.y}px)` }}>
-        <SpaceBg t={t} hue={t > GAMES_IN ? 'magenta' : 'purple'} />
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: C.ink }}>
+      <div style={camLayer(cam, 0.3, sk)}>
+        <div style={{ position: 'absolute', left: -700, top: -500, width: 3320, height: 2080 }}>
+          <SpaceBg t={t} hue={t > GAMES_IN ? 'magenta' : 'purple'} />
+        </div>
+      </div>
+      <div style={camLayer(cam, 1, sk)}>
         <Floor y={1040} />
 
         {/* wallet bit */}
@@ -93,7 +107,7 @@ export const SceneGames: React.FC<{ t: number; frame: number }> = ({ t, frame })
             style={{
               position: 'absolute',
               left: 960 - 130,
-              top: 230,
+              top: 390,
               transform: `scale(${walletP * (1 - walletOut)}) rotate(${Math.sin(t * 3) * 4}deg)`,
               opacity: 1 - walletOut,
             }}
@@ -126,7 +140,7 @@ export const SceneGames: React.FC<{ t: number; frame: number }> = ({ t, frame })
               position: 'absolute',
               left: 0,
               right: 0,
-              top: 540,
+              top: 660,
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'center',
@@ -175,7 +189,7 @@ export const SceneGames: React.FC<{ t: number; frame: number }> = ({ t, frame })
                 transformOrigin: '50% 60%',
               }}
             />
-            <div style={{ position: 'absolute', left: 0, right: 0, top: 545, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+            <div style={{ position: 'absolute', left: 0, right: 0, top: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
               {WORDS.map((w) => {
                 const p = pop(t, w.at - 0.05, 0.35);
                 return (
@@ -204,30 +218,38 @@ export const SceneGames: React.FC<{ t: number; frame: number }> = ({ t, frame })
         <Sparkles t={t} at={GAMES_IN + 0.1} x={960} y={300} n={24} spread={480} color={C.magenta} seed="gm" />
         <Sparkles t={t} at={FIRE + 1.9} x={DONNY_X} y={520} n={16} spread={240} color={C.orange} seed="fire" />
 
-        <Character
+        <Puppet
           who="donny"
           x={DONNY_X}
           y={1040 - dHop}
           height={620}
-          armL={6 + 3 * Math.sin(t * 2) + 105 * surprise + 30 * fireK}
-          armR={6 + 3 * Math.sin(t * 2 + 1) + 105 * surprise + 30 * fireK}
-          lean={-5 * surprise + 4 * fireK * Math.sin((t - FIRE) * 7) + 1.5 * Math.sin(t * 1.1)}
-          squash={breathe(0) * (1 + 0.05 * surprise)}
+          armL={{ sh: 6 + di.arm + 72 * surprise + 120 * fireK, el: 10 - 105 * surprise - 20 * fireK + 15 * fireK * Math.sin((t - FIRE) * 14) }}
+          armR={{ sh: 6 - di.arm + 72 * surprise + 120 * fireK, el: 10 - 105 * surprise - 20 * fireK + 15 * fireK * Math.sin((t - FIRE) * 14 + 1) }}
+          head={di.head + 6 * fireK * Math.sin((t - FIRE) * 7) - 6 * surprise}
+          lean={-6 * surprise + 4 * fireK * Math.sin((t - FIRE) * 7) + di.lean}
+          squash={di.squash * (1 + 0.05 * surprise)}
           talk={talkAmp('donny', t)}
+          mood={fireK > 0.3 ? 'grin' : surprise > 0.3 ? 'surprised' : 'neutral'}
+          rim="rgba(53,232,255,0.8)"
         />
-        <Character
+        <Puppet
           who="noah"
           x={NOAH_X}
           y={1040 - nHop}
           height={540}
-          armL={6 + 4 * Math.sin(t * 2.3) + 140 * cheer}
-          armR={6 + 4 * Math.sin(t * 2.3 + 1) + (150 + 22 * Math.sin(t * 16)) * nope + 140 * cheer}
-          lean={1.5 * Math.sin(t * 1.3) + 3 * nope}
-          squash={breathe(1)}
+          armL={{ sh: 6 + ni.arm + 140 * cheer, el: 8 - 20 * cheer }}
+          armR={{ sh: 6 - ni.arm + 95 * nope + 140 * cheer * (1 - nope), el: 8 - (95 + 25 * Math.sin(t * 16)) * nope - 20 * cheer }}
+          head={ni.head + 7 * nope * Math.sin(t * 8) + 4 * cheer}
+          lean={ni.lean + 3 * nope}
+          squash={ni.squash}
           talk={talkAmp('noah', t)}
           blink={blinkAt(frame, 4)}
+          mood={nope > 0.3 ? 'smug' : cheer > 0.3 ? 'grin' : 'happy'}
+          rim="rgba(182,255,59,0.85)"
         />
       </div>
+      <Spores t={t} seed="gspore" />
+      <Grade />
       <div style={{ position: 'absolute', inset: 0, background: '#fff', opacity: io(t, GAMES_IN, GAMES_IN + 0.3, 0.35, 0) * (t > GAMES_IN ? 1 : 0), mixBlendMode: 'screen' }} />
     </div>
   );

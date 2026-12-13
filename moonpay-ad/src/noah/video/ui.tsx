@@ -188,3 +188,87 @@ export const Caption: React.FC<{ text: string; who: 'noah' | 'donny'; o: number 
 );
 
 export const frameT = (frame: number) => frame / FPS;
+
+// ---------------------------------------------------------------- camera
+export type Shot = { at: number; x: number; y: number; z: number; cut?: boolean; dur?: number };
+export type Cam = { x: number; y: number; z: number };
+
+/** camera at time t: cuts are instant, moves ease over `dur`; slow push-in + handheld drift */
+export const camAt = (t: number, shots: Shot[], hand = 1): Cam => {
+  let i = 0;
+  while (i < shots.length - 1 && t >= shots[i + 1].at) i++;
+  const cur = shots[i];
+  const prev = shots[Math.max(0, i - 1)];
+  let x = cur.x;
+  let y = cur.y;
+  let z = cur.z;
+  if (i > 0 && !cur.cut) {
+    const k = io(t, cur.at, cur.at + (cur.dur ?? 0.7), 0, 1, Easing.inOut(Easing.cubic));
+    x = prev.x + (cur.x - prev.x) * k;
+    y = prev.y + (cur.y - prev.y) * k;
+    z = prev.z + (cur.z - prev.z) * k;
+  }
+  const since = t - cur.at;
+  z *= 1 + Math.min(since, 6) * 0.012;
+  x += hand * (Math.sin(t * 0.7) * 6 + Math.sin(t * 1.9) * 2.5);
+  y += hand * (Math.cos(t * 0.6) * 4 + Math.sin(t * 2.3) * 2);
+  return { x, y, z };
+};
+
+/** CSS transform for a layer at `depth` (1 = character plane, <1 farther, >1 nearer) */
+export const camLayer = (c: Cam, depth = 1, sk = { x: 0, y: 0 }) => {
+  const z = 1 + (c.z - 1) * depth;
+  const x = 960 + (c.x - 960) * depth;
+  const y = 540 + (c.y - 540) * depth;
+  return {
+    position: 'absolute' as const,
+    left: 0,
+    top: 0,
+    width: 1920,
+    height: 1080,
+    transformOrigin: '0 0',
+    transform: `translate(${960 - x * z + sk.x * depth}px, ${540 - y * z + sk.y * depth}px) scale(${z})`,
+  };
+};
+
+/** floating spores in front of the camera (depth > 1) */
+export const Spores: React.FC<{ t: number; n?: number; seed?: string; colors?: string[] }> = ({
+  t,
+  n = 26,
+  seed = 'spore',
+  colors = [C.magenta, C.green, C.cyan],
+}) => (
+  <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+    <defs>
+      <filter id={`blur-${seed}`}>
+        <feGaussianBlur stdDeviation="5" />
+      </filter>
+    </defs>
+    {new Array(n).fill(0).map((_, i) => {
+      const sp = 10 + random(`${seed}v${i}`) * 30;
+      const x = (random(`${seed}x${i}`) * 2200 + Math.sin(t * 0.5 + i) * 40) % 2200 - 140;
+      const y = 1180 - ((random(`${seed}y${i}`) * 1300 + t * sp) % 1300);
+      const r = 3 + random(`${seed}r${i}`) ** 2 * 14;
+      const blur = r > 9;
+      return (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={r}
+          fill={colors[i % colors.length]}
+          opacity={(blur ? 0.35 : 0.7) * (0.6 + 0.4 * Math.sin(t * 2 + i))}
+          filter={blur ? `url(#blur-${seed})` : undefined}
+        />
+      );
+    })}
+  </svg>
+);
+
+/** letterbox + vignette + subtle grade, applied over a whole scene */
+export const Grade: React.FC<{ tint?: string }> = ({ tint = 'rgba(138,44,255,0.10)' }) => (
+  <>
+    <div style={{ position: 'absolute', inset: 0, background: tint, mixBlendMode: 'soft-light' }} />
+    <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(75% 70% at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)' }} />
+  </>
+);

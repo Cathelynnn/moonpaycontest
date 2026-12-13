@@ -1,8 +1,8 @@
 import React from 'react';
 import { Img, staticFile } from 'remotion';
-import { blinkAt, Character } from './Character';
+import { blinkAt, idle, Puppet } from './Puppet2';
 import { SC, talkAmp, wordAt } from './timeline';
-import { C, Floor, SpaceBg, Sparkles, TITLE, UI, io, pop } from './ui';
+import { C, Floor, Grade, Shot, SpaceBg, Sparkles, Spores, TITLE, UI, camAt, camLayer, io, pop } from './ui';
 
 const W = (n: number) => wordAt('06_noah', n);
 const OPEN = 34.4;
@@ -16,13 +16,24 @@ const QUERY = 'Token name, ticker or address';
 export const DONNY_X = 300;
 export const NOAH_X = 1620;
 
+const SHOTS: Shot[] = [
+  { at: SC.scout, x: 960, y: 520, z: 1.0 },
+  { at: 31.4, x: DONNY_X + 80, y: 600, z: 1.75, cut: true },
+  { at: OPEN - 0.05, x: 960, y: 540, z: 1.0, cut: true },
+  { at: W(0) - 0.05, x: NOAH_X - 60, y: 680, z: 1.8, cut: true },
+  { at: W(1) + 0.3, x: 960, y: 560, z: 1.32, cut: true },
+  { at: W(12) - 0.1, x: 1080, y: 600, z: 1.12, dur: 0.8 },
+];
+
 export const SceneScout: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const lt = t - SC.scout;
   const island = io(t, SC.scout, SC.scout + 1.0);
   const panel = pop(t, OPEN, 0.55);
   const typed = Math.floor(io(t, W(1), W(5) + 0.4, 0, QUERY.length, (x) => x));
   const scan = io(t, W(5) + 0.3, W(6) - 0.05);
-  const breathe = (s: number) => 1 + 0.012 * Math.sin(t * 2.4 + s);
+  const cam = camAt(t, SHOTS);
+  const di = idle(t, 0);
+  const ni = idle(t, 3);
 
   // Donny: shrug on "so what is this place?", then watches
   const shrug = io(t, wordAt('05_donny', 1) - 0.1, wordAt('05_donny', 1) + 0.2) * io(t, wordAt('05_donny', 5) + 0.4, wordAt('05_donny', 5) + 0.8, 1, 0);
@@ -33,8 +44,13 @@ export const SceneScout: React.FC<{ t: number; frame: number }> = ({ t, frame })
   );
 
   return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
-      <SpaceBg t={t} />
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: C.ink }}>
+      <div style={camLayer(cam, 0.3)}>
+        <div style={{ position: 'absolute', left: -700, top: -500, width: 3320, height: 2080 }}>
+          <SpaceBg t={t} />
+        </div>
+      </div>
+      <div style={camLayer(cam, 1)}>
       <Img
         src={staticFile('noah/art/scout.png')}
         style={{
@@ -157,29 +173,38 @@ export const SceneScout: React.FC<{ t: number; frame: number }> = ({ t, frame })
       ) : null}
       <Sparkles t={t} at={OPEN} x={960} y={560} n={20} spread={420} color={C.cyan} seed="sc" />
 
-      <Character
+      <Puppet
         who="donny"
         x={DONNY_X}
         y={1040}
         height={620}
-        armL={6 + 26 * shrug + 3 * Math.sin(t * 2)}
-        armR={6 + 26 * shrug + 3 * Math.sin(t * 2 + 1)}
-        lean={-3 * shrug + 1.5 * Math.sin(t * 1.1)}
-        squash={breathe(0)}
+        armL={{ sh: 6 + 30 * shrug + di.arm, el: 10 + 70 * shrug }}
+        armR={{ sh: 6 + 30 * shrug - di.arm, el: 10 + 70 * shrug }}
+        head={di.head + 8 * shrug - 5 * io(t, OPEN, OPEN + 0.4)}
+        lean={-3 * shrug + di.lean}
+        squash={di.squash}
         talk={talkAmp('donny', t)}
+        mood={t > OPEN + 0.5 && t < OPEN + 2 ? 'surprised' : 'neutral'}
+        rim="rgba(53,232,255,0.8)"
       />
-      <Character
+      <Puppet
         who="noah"
         x={NOAH_X}
         y={1040}
         height={540}
-        armL={6 + 4 * Math.sin(t * 2.3) + 92 * beat}
-        armR={6 + 4 * Math.sin(t * 2.3 + 1)}
-        lean={-4 * beat + 1.5 * Math.sin(t * 1.3)}
-        squash={breathe(1)}
+        armL={{ sh: 6 + ni.arm + 88 * beat, el: 8 - 10 * beat }}
+        armR={{ sh: 6 - ni.arm + 30 * io(t, W(0) - 0.1, W(0) + 0.2) * io(t, W(0) + 1.0, W(0) + 1.3, 1, 0), el: 10 + 80 * io(t, W(0) - 0.1, W(0) + 0.2) * io(t, W(0) + 1.0, W(0) + 1.3, 1, 0) }}
+        head={ni.head - 6 * beat}
+        lean={-4 * beat + ni.lean}
+        squash={ni.squash}
         talk={talkAmp('noah', t)}
         blink={blinkAt(frame, 3)}
+        mood={t < W(1) ? 'grin' : beat > 0.5 ? 'happy' : 'neutral'}
+        rim="rgba(182,255,59,0.85)"
       />
+      </div>
+      <Spores t={t} seed="sspore" colors={[C.cyan, C.magenta, C.purple]} />
+      <Grade />
       <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: io(lt, 0, 0.35, 1, 0) }} />
     </div>
   );
