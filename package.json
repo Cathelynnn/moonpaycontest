@@ -1,10 +1,11 @@
 {
   "name": "moonpaycontest",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Cinematic 3D landing page (React Three Fiber + GSAP) with MoonPay checkout",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
@@ -18,15 +19,26 @@
   },
   "homepage": "https://github.com/Cathelynnn/moonpaycontest#readme",
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@moonpay/moonpay-js": "^0.7.6",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
     "framer-motion": "^15.0.2",
     "gsap": "^3.15.1",
+    "leva": "^0.10.1",
     "lucide-react": "^1.91.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "^0.187.0"
+    "postprocessing": "^6.39.6",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "react-icons": "^5.7.0",
+    "three": "~0.187.0",
+    "zustand": "^5.1.0"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
 }
