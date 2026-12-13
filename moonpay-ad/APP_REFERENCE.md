@@ -1,4 +1,16 @@
-# MoonPay app UI reference (from the owner's screen recording, Dec 2026)
+# MoonPay app UI reference (from the owner's screen recordings, Dec 2026)
+
+## DARK MODE (used in the ad)
+- Gradient from the top: `#6500CB` (y 0) → `#5602AE` (6%) → `#3B0475` (19%) → `#2D0555` (25%) → `#1E0736` (31%) → `#100717` (37%) → `#0A0A0A` (43% and below). This is the same gradient as the moonpay.com CSS (`#6602ce` → `#0a0a0a` at 40%).
+- Cards and chips: `#171717`. Text: white. Secondary text: about white/55.
+- Primary button: **white** pill with black text ("Next", "Buy crypto", "Buy crypto to start swapping"). It is dimmed (grey text) while disabled.
+- The active tab pill and the "Pay with card" button use brand purple `#7E01FD`.
+- Confirm order: the sheet background is `#0A0A0A` and its rows are `#171717`. Everything else matches the light-mode layout below.
+- Swap "You receive" picker: sections "Recently bought", "Popular" (Solana, Ethereum, Tether, Hyperliquid) and "More assets", each asset with price and 24 h change.
+- Wallet sheet: "Add wallet" leads to "Add wallet as destination" or "Import with secret phrase".
+- Home-screen icon: a purple rounded square with the white moon mark and the label "MoonPay".
+
+## LIGHT MODE
 
 Measurements were taken from a 550×1224 Android recording. Divide by about 1.47 to get a 375-wide logical layout.
 Do NOT reuse personal data from the recording in the ad: balances, wallet names, card digits or addresses.
