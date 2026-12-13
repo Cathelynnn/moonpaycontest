@@ -42,8 +42,8 @@ export const SceneEnd: React.FC<{ t: number; frame: number }> = ({ t, frame }) =
         x={720}
         y={1040}
         height={600}
-        armL={6 + 3 * Math.sin(t * 2) + 22 * chill}
-        armR={6 + 3 * Math.sin(t * 2 + 1) + 22 * chill}
+        armL={6 + 3 * Math.sin(t * 2) + 6 * chill}
+        armR={6 + 3 * Math.sin(t * 2 + 1) + 6 * chill}
         lean={-3 * chill + 1.5 * Math.sin(t * 1.1)}
         squash={breathe(0)}
         talk={talkAmp('donny', t)}
@@ -53,8 +53,8 @@ export const SceneEnd: React.FC<{ t: number; frame: number }> = ({ t, frame }) =
         x={1230}
         y={1040 - Math.max(0, happy) * 55}
         height={520}
-        armL={6 + 4 * Math.sin(t * 2.3) + 115 * open + 130 * Math.max(0, happy)}
-        armR={6 + 4 * Math.sin(t * 2.3 + 1) + 115 * open + 130 * Math.max(0, happy)}
+        armL={6 + 4 * Math.sin(t * 2.3) + 115 * open + 150 * Math.max(0, happy)}
+        armR={6 + 4 * Math.sin(t * 2.3 + 1) + 115 * open + 150 * Math.max(0, happy)}
         lean={1.5 * Math.sin(t * 1.3)}
         squash={breathe(1)}
         talk={talkAmp('noah', t)}

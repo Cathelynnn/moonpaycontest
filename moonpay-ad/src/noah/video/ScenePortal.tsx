@@ -44,7 +44,7 @@ export const ScenePortal: React.FC<{ t: number; frame: number }> = ({ t, frame }
     dLean = 7 * Math.sin((t - WHERE) * 3.2) * k;
   } else if (t >= NOAH_IN && t < NOAH_IN + 1.2) {
     dLean = -6 * io(t, NOAH_IN, NOAH_IN + 0.2) * io(t, NOAH_IN + 0.6, NOAH_IN + 1.2, 1, 0);
-    dArmL = dArmR = 60 * io(t, NOAH_IN, NOAH_IN + 0.15) * io(t, NOAH_IN + 0.5, NOAH_IN + 1.2, 1, 0) + 4;
+    dArmL = dArmR = 105 * io(t, NOAH_IN, NOAH_IN + 0.15) * io(t, NOAH_IN + 0.5, NOAH_IN + 1.2, 1, 0) + 4;
   }
   const dx = falling ? PX + (640 - PX) * fp : 640;
   const dy = falling ? PY + (1030 - PY) * fe : 1030;

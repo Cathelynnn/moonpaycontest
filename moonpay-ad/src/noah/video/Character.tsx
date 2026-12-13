@@ -5,7 +5,7 @@ import RIG from '../../../public/noah/rig/rig.json';
 export type Who = 'noah' | 'donny';
 
 // arm angle when hanging straight down (from the T-pose), per character
-const HANG: Record<Who, number> = { noah: 72, donny: 79 };
+const HANG: Record<Who, number> = { noah: 57, donny: 75 };
 const MOUTH: Record<Who, { x: number; y: number; w: number }> = {
   noah: { x: 238, y: 256, w: 11 },
   donny: { x: 320, y: 254, w: 10 },
