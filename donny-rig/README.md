@@ -1,17 +1,17 @@
-# Donny: rigged character
+# Donny: rigged toon character
 
-Made from one front image (`donnyW_front.png`).
+Rebuilt in Blender from parts, following the front reference (`donnyW_front.png`), with toon shading and outlines.
 
 | File | What |
 |---|---|
-| `donny_rigged.blend` | Blender project: textured mesh (44k faces, 1.6 m tall) + armature, actions Idle / Wave / Walk |
-| `donny_rigged.glb` | Same, for Unity, Unreal, Three.js, Roblox, Mixamo-style tools (skin + 3 animations) |
-| `donny_texture.png` | Texture atlas (left: front, right: back) |
-| `donny_preview.mp4` | Idle, Wave, Walk preview |
-| `scripts/` | The pipeline: mesh generation, build/rig, check renders, preview |
+| `donny_rigged.blend` | Blender project: character parts, armature, actions Idle / Wave / Walk / Dance. Renders the toon look in Cycles. |
+| `donny_rigged.glb` | Same rig and the 4 animations for Unity, Unreal, Three.js and similar (flat colours, no outline). |
+| `donny_decals.png` | Hat, band, shirt and pants prints, projected onto the front of those parts. |
+| `donny_preview.mp4` | Turntable, Wave, Walk, Dance. |
+| `donny_turnaround.png` | Front, 3/4, side, back. |
+| `scripts/donny.py` | The build: `python donny.py donny_decals.png <out_dir>` with Blender's Python (bpy). |
 
-Skeleton (22 bones): root, hips, spine, chest, neck, head, shoulder/upper_arm/forearm/hand .L/.R,
-thigh/shin/foot/toe .L/.R. Weights are automatic (bone heat); hat, hair and glasses are bound rigidly to `head`.
+Skeleton (22 bones): root, hips, spine, chest, neck, head, shoulder / upper_arm / forearm / hand .L/.R,
+thigh / shin / foot / toe .L/.R. Weights are set by hand: hat, hair and glasses follow `head`; arms bend at the elbow, legs at the knee.
 
-Known limits: the colour is projected from a single front image, so the sides of the face are
-approximate and the back is a simplified version of the front. Fingers and face have no bones.
+Limits: no finger or face bones; the back of the hat and shirt are plain because the reference only shows the front.
