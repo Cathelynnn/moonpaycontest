@@ -139,9 +139,9 @@ export const Puppet: React.FC<PuppetProps> = ({
     exprLibrary.map((n) => staticFile(`noah/expr/${n}.png`)),
   );
   lib.forEach((t) => {
-    t.colorSpace = THREE.SRGBColorSpace;
+    t.colorSpace = THREE.NoColorSpace;
   });
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.colorSpace = THREE.NoColorSpace; // pass the artwork colours through untouched
   tex.anisotropy = 8;
   const geo = useMemo(() => new THREE.PlaneGeometry(1, 1, 96, 128), []);
   const mat = useMemo(

@@ -1,5 +1,6 @@
 import { Composition } from 'remotion';
 import { MoonPayAd } from './Ad';
+import { TurnTest } from './noah/TurnTest';
 import { MascotTest } from './noah/MascotTest';
 import { DURATION, FPS, HEIGHT, WIDTH } from './timeline';
 
@@ -8,6 +9,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition id="MoonPayAd" component={MoonPayAd} durationInFrames={DURATION} fps={FPS} width={WIDTH} height={HEIGHT} />
+      <Composition id="NoahTurnTest" component={TurnTest} durationInFrames={168} fps={24} width={1920} height={1080} />
       <Composition id="NoahMascotTest" component={MascotTest} durationInFrames={192} fps={24} width={1920} height={1080} />
     </>
   );
