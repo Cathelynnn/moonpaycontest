@@ -444,7 +444,7 @@ up = {'upper_arm.L': [(Y, -25)], 'forearm.L': [(Y, -75)], 'upper_arm.R': [(Y, -7
 make_action('Wave', [(1, ARMS_DOWN, 0)] + [(12 + 8 * i, merge(up, {'forearm.L': [(Y, 22 if i % 2 else -12)]}), 0) for i in range(5)] + [(60, ARMS_DOWN, 0)])
 def walk_pose(ph):
     a = 26 * math.sin(ph)
-    k = lambda p: -max(0, 40 * math.sin(p - 1.3))
+    k = lambda p: max(0, 40 * math.sin(p - 1.3))
     return merge(ARMS_DOWN, {
         'thigh.L': [(X, a)], 'thigh.R': [(X, -a)], 'shin.L': [(X, k(ph))], 'shin.R': [(X, k(ph + math.pi))],
         'foot.L': [(X, 0.4 * a)], 'foot.R': [(X, -0.4 * a)],
@@ -456,8 +456,8 @@ def dance_pose(ph):
     return merge({'upper_arm.L': [(Y, 40), (X, -30 * b)], 'upper_arm.R': [(Y, -40), (X, 30 * b)],
                   'forearm.L': [(Z, 70)], 'forearm.R': [(Z, -70)],
                   'chest': [(Z, 12 * b)], 'hips': [(Z, -8 * b)], 'head': [(Y, 8 * b)],
-                  'thigh.L': [(X, 12 * max(0, b))], 'shin.L': [(X, -20 * max(0, b))],
-                  'thigh.R': [(X, 12 * max(0, -b))], 'shin.R': [(X, -20 * max(0, -b))]})
+                  'thigh.L': [(X, 12 * max(0, b))], 'shin.L': [(X, 20 * max(0, b))],
+                  'thigh.R': [(X, 12 * max(0, -b))], 'shin.R': [(X, 20 * max(0, -b))]})
 make_action('Dance', [(1 + i * 4, dance_pose(i * math.pi / 4), -0.03 * abs(math.sin(i * math.pi / 2))) for i in range(17)])
 rig.animation_data.action = None
 pose({})
