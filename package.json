@@ -1,0 +1,24 @@
+{
+  "name": "moonpaycontest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cathelynnn/moonpaycontest.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Cathelynnn/moonpaycontest/issues"
+  },
+  "homepage": "https://github.com/Cathelynnn/moonpaycontest#readme",
+  "dependencies": {
+    "@moonpay/moonpay-js": "^0.7.6"
+  },
+  "type": "module"
+}
