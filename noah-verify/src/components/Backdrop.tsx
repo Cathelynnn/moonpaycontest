@@ -34,7 +34,7 @@ export const Backdrop: React.FC<{ base?: string; glows: Glow[]; dust?: boolean }
           position: "absolute",
           left: 0,
           right: 0,
-          top: 860,
+          top: 845,
           bottom: 0,
           background: "linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 60%)",
           borderTop: "1px solid rgba(255,255,255,0.07)",

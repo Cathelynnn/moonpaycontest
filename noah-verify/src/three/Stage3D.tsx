@@ -1,13 +1,28 @@
-import React from "react";
+import React, { useLayoutEffect } from "react";
 import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
 import { useVideoConfig } from "remotion";
 import { useTextures } from "./useTextures";
+
+type V3 = [number, number, number];
+
+// Moves the camera every frame from props (no useFrame: Remotion drives time).
+const Cam: React.FC<{ position: V3; target: V3; fov: number }> = ({ position, target, fov }) => {
+  const camera = useThree((s) => s.camera) as import("three").PerspectiveCamera;
+  useLayoutEffect(() => {
+    camera.position.set(...position);
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
+    camera.lookAt(...target);
+  });
+  return null;
+};
 
 // Transparent 3D layer with soft key, fill and colored rim lights; 2D backdrops sit behind it.
 export const Stage3D: React.FC<{
   children: React.ReactNode;
-  camera?: [number, number, number];
-  target?: [number, number, number];
+  camera?: V3;
+  target?: V3;
   fov?: number;
   rimLeft?: string;
   rimRight?: string;
@@ -23,8 +38,8 @@ export const Stage3D: React.FC<{
       style={{ position: "absolute", inset: 0 }}
       gl={{ antialias: true, alpha: true }}
       camera={{ position: camera, fov, near: 0.1, far: 100 }}
-      onCreated={({ camera: cam }) => cam.lookAt(...target)}
     >
+      <Cam position={camera} target={target} fov={fov} />
       <ambientLight intensity={0.55} />
       <directionalLight position={[3, 6, 8]} intensity={1.6} />
       <directionalLight position={[-8, 3, -4]} intensity={2.5} color={rimLeft} />

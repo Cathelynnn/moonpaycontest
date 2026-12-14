@@ -16,7 +16,8 @@ export const ScoutPanel: React.FC<{
   width: number;
   typeStart?: number;
   rowStart?: number;
-}> = ({ query, tag, rows, accent, x, y, width, typeStart = 0, rowStart = 30 }) => {
+  rowGap?: number;
+}> = ({ query, tag, rows, accent, x, y, width, typeStart = 0, rowStart = 30, rowGap = 12 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const open = spring({ frame, fps, config: { damping: 200 } });
@@ -67,7 +68,7 @@ export const ScoutPanel: React.FC<{
         <span style={{ width: 3, height: 44, background: accent, opacity: frame % 30 < 15 ? 1 : 0 }} />
       </div>
       {rows.map((r, i) => {
-        const p = spring({ frame: frame - rowStart - i * 12, fps, config: { damping: 200 } });
+        const p = spring({ frame: frame - rowStart - i * rowGap, fps, config: { damping: 200 } });
         const col = statusColor(r.status);
         return (
           <div
