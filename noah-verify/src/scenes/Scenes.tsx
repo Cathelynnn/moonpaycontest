@@ -1,6 +1,5 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame } from "remotion";
-import { ApeButton } from "../components/ApeButton";
 import { Backdrop } from "../components/Backdrop";
 import { Bubble } from "../components/Bubble";
 import { Flash, Glitch, Label, Scanlines } from "../components/Fx";
@@ -8,12 +7,15 @@ import { Headline } from "../components/Headline";
 import { HypeChart } from "../components/HypeChart";
 import { ScoutPanel } from "../components/ScoutPanel";
 import { Ticker } from "../components/Ticker";
+import { Button3D } from "../three/Button3D";
+import { handheld, orbit, shot } from "../three/camera";
 import { Donny } from "../three/Donny";
+import { Floor } from "../three/Floor";
 import { Noah } from "../three/Noah";
 import { alive, track } from "../three/pose";
 import { Stage3D } from "../three/Stage3D";
 import { C, FPS, grotesk, mono } from "../theme";
-import { HookView } from "./Hook";
+import { BUTTON_POS, DONNY_X, HookView } from "./Hook";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -52,7 +54,18 @@ export const Fomo: React.FC = () => {
     <AbsoluteFill>
       <Backdrop base="#120B07" glows={[{ x: 520, y: 520, color: C.orange, size: 1100, opacity: 0.32 }]} />
       <HypeChart progress={interpolate(f, [0, 110], [0.2, 0.98], clamp)} color={C.orange} opacity={0.4} />
-      <Stage3D camera={[-0.5, 1.7, interpolate(f, [0, 120], [11, 10])]} target={[-0.5, 1.5, 0]}>
+      <Stage3D
+        shot={handheld(
+          {
+            pos: orbit([-2.3, 0, 0], interpolate(f, [0, 120], [-0.65, 0.3], clamp), interpolate(f, [0, 120], [7.6, 6.4], clamp), interpolate(f, [0, 120], [2.4, 1.5], clamp)),
+            target: [-1.3, 1.85, 0],
+            fov: 32,
+            roll: interpolate(f, [0, 120], [0.04, -0.03], clamp),
+          },
+          f,
+        )}
+      >
+        <Floor spots={[{ x: -2.3, color: C.orange }]} />
         <Donny pose={pose} position={[-2.3, 0, 0]} />
       </Stage3D>
       <Ticker x={1060} y={430} pct={pct} opacity={spring({ frame: f - 6, fps: FPS, config: { damping: 200 } })} />
@@ -93,7 +106,21 @@ export const NoahArrives: React.FC = () => {
           { x: 1320, y: 560, color: C.purple, size: 1000, opacity: interpolate(f, [10, 24], [0, 0.42], clamp) },
         ]}
       />
-      <Stage3D camera={[0, 2.4, 11.4]} target={[0, 2.3, 0]}>
+      <Stage3D
+        shot={handheld(
+          shot(f, [
+            { f: 0, pos: [0.6, 0.5, 7], target: [1.6, 3.6, 0], fov: 36, roll: 0.08 },
+            { f: 16, pos: [0.8, 0.8, 7.4], target: [1.7, 2.2, 0], fov: 34, roll: 0.03 },
+            { f: 38, pos: [0, 2.4, 11.4], target: [0, 2.3, 0], roll: 0 },
+            { f: 120, pos: [0.4, 2.3, 10.6], target: [0.1, 2.25, 0], roll: -0.015, ease: (x) => x },
+          ]),
+          f,
+          1,
+          16,
+          1,
+        )}
+      >
+        <Floor spots={[{ x: -1.9, color: C.orange }, { x: 1.9, color: C.green, size: interpolate(f, [4, 16], [0.4, 1], clamp) }]} />
         <Donny pose={donny} position={[-1.9, 0, 0]} />
         <group position={[1.9, drop, 0]} scale={[1 / Math.sqrt(squash), squash, 1 / Math.sqrt(squash)]}>
           <Noah pose={noah} badgeGlow={f > 16 ? 1 : 0} />
@@ -120,6 +147,7 @@ export const Scout: React.FC = () => {
     30,
   );
   const sub = interpolate(f, [170, 185], [0, 1], clamp);
+  const ang = interpolate(f, [0, 240], [0.5, -0.2], clamp);
   return (
     <AbsoluteFill>
       <Backdrop
@@ -149,7 +177,14 @@ export const Scout: React.FC = () => {
       <div style={{ position: "absolute", left: 110, top: 930, fontFamily: grotesk, fontWeight: 500, fontSize: 60, color: "white", opacity: sub }}>
         No account. <span style={{ color: C.green }}>No wallet needed.</span>
       </div>
-      <Stage3D camera={[0, 1.7, 10.5]} target={[0, 1.5, 0]}>
+      <Stage3D
+        shot={handheld(
+          { pos: orbit([2.75, 0, 0], ang, interpolate(f, [0, 240], [9.6, 8.4], clamp), interpolate(f, [0, 240], [2.6, 1.9], clamp)), target: [0.9, 2.0, 0], fov: 30, roll: ang * 0.06 },
+          f,
+          0.7,
+        )}
+      >
+        <Floor spots={[{ x: 2.75, color: C.green }]} />
         <Noah pose={noah} position={[2.75, 0, 0]} badgeGlow={1} />
       </Stage3D>
     </AbsoluteFill>
@@ -172,10 +207,22 @@ export const Callback: React.FC = () => {
   return (
     <AbsoluteFill>
       <Backdrop base="#100A08" glows={[{ x: 560, y: 520, color: C.orange, size: 1000, opacity: interpolate(f, [20, 60], [0.32, 0.15], clamp) }]} />
-      <Stage3D camera={[-0.4, 1.7, 9.6]} target={[-0.4, 1.5, 0]}>
-        <Donny pose={pose} position={[-2.1, 0, 0]} />
+      <Stage3D
+        shot={handheld(
+          shot(f, [
+            { f: 0, pos: [-0.4, 1.95, 3.0], target: [-1.15, 1.85, 0.6], fov: 32, roll: 0.06 },
+            { f: 22, pos: [-0.5, 1.95, 3.3], target: [-1.2, 1.85, 0.6], fov: 32, roll: 0.05, ease: (x) => x },
+            { f: 60, pos: [1.6, 1.8, 8.6], target: [-0.3, 1.9, 0], fov: 30, roll: 0 },
+            { f: 120, pos: [1.9, 1.75, 8.2], target: [-0.2, 1.9, 0], fov: 30, roll: -0.01, ease: (x) => x },
+          ]),
+          f,
+          0.8,
+        )}
+      >
+        <Floor spots={[{ x: DONNY_X, color: C.orange }]} />
+        <Donny pose={pose} position={[DONNY_X, 0, 0]} />
+        <Button3D position={BUTTON_POS} dim={dim} />
       </Stage3D>
-      <ApeButton x={905} y={470} dim={dim} scale={1 - dim * 0.15} />
       <Headline text="The best trade is sometimes the one you *skip.*" accent={C.green} size={96} delay={46} style={{ position: "absolute", left: 1080, top: 520, width: 760 }} />
     </AbsoluteFill>
   );
@@ -189,7 +236,16 @@ export const Ask: React.FC = () => {
   return (
     <AbsoluteFill>
       <Backdrop base="#0B0A10" glows={[{ x: 600, y: 600, color: C.orange, size: 1000, opacity: 0.28 }, { x: 1320, y: 600, color: C.purple, size: 1000, opacity: 0.34 }]} />
-      <Stage3D camera={[0, 2.4, 11.4]} target={[0, 2.3, 0]}>
+      <Stage3D
+        shot={handheld(
+          shot(f, [
+            { f: 0, pos: [-1.0, 2.3, 10.2], target: [-0.6, 2.25, 0] },
+            { f: 90, pos: [0.9, 2.4, 10.8], target: [0.5, 2.25, 0], ease: Easing.inOut(Easing.sin) },
+          ]),
+          f,
+        )}
+      >
+        <Floor spots={[{ x: -1.9, color: C.orange }, { x: 1.9, color: C.purple }]} />
         <Donny pose={donny} position={[-1.9, 0, 0]} />
         <Noah pose={noah} position={[1.9, 0, 0]} />
       </Stage3D>
@@ -231,7 +287,19 @@ export const SelfCheck: React.FC = () => {
           { label: "Project token lock", value: "NOT VERIFIED", status: "warn" },
         ]}
       />
-      <Stage3D camera={[0, 1.7, 10.5]} target={[0, 1.5, 0]}>
+      <Stage3D
+        shot={handheld(
+          {
+            pos: orbit([-2.75, 0, 0], interpolate(f, [0, 240], [-0.5, 0.2], clamp), interpolate(f, [0, 240], [9.6, 8.4], clamp), interpolate(f, [0, 240], [1.4, 2.3], clamp)),
+            target: [-0.9, 2.0, 0],
+            fov: 30,
+            roll: interpolate(f, [0, 240], [-0.03, 0.02], clamp),
+          },
+          f,
+          0.7,
+        )}
+      >
+        <Floor spots={[{ x: -2.75, color: C.green }]} />
         <Noah pose={noah} position={[-2.75, 0, 0]} badgeGlow={1} />
       </Stage3D>
     </AbsoluteFill>
@@ -246,7 +314,18 @@ export const Verify: React.FC = () => {
   return (
     <AbsoluteFill>
       <Backdrop base="#0B0A10" glows={[{ x: 600, y: 640, color: C.orange, size: 1000, opacity: 0.28 }, { x: 1320, y: 640, color: C.purple, size: 1000, opacity: 0.38 }, { x: 1320, y: 760, color: C.green, size: 600, opacity: 0.14 }]} />
-      <Stage3D camera={[0, 2.4, interpolate(f, [0, 150], [11.8, 11.2])]} target={[0, 2.3, 0]}>
+      <Stage3D
+        shot={handheld(
+          shot(f, [
+            { f: 0, pos: [-1.2, 0.7, 10.6], target: [0, 2.9, 0], fov: 32, roll: 0.03 },
+            { f: 24, pos: [-0.4, 0.8, 10.2], target: [0, 2.9, 0], fov: 32, roll: 0.01 },
+            { f: 150, pos: [0.6, 0.9, 9.6], target: [0, 2.85, 0], fov: 32, roll: -0.01, ease: (x) => x },
+          ]),
+          f,
+          0.5,
+        )}
+      >
+        <Floor spots={[{ x: -1.9, color: C.orange }, { x: 1.9, color: C.green }]} />
         <Donny pose={donny} position={[-1.9, 0, 0]} />
         <Noah pose={noah} position={[1.9, 0, 0]} badgeGlow={f > 24 ? 1 : 0} />
       </Stage3D>
@@ -264,7 +343,19 @@ export const EndCard: React.FC = () => {
   return (
     <AbsoluteFill>
       <Backdrop base="#0B0A10" glows={[{ x: 600, y: 640, color: C.orange, size: 1000, opacity: 0.3 }, { x: 1320, y: 640, color: C.purple, size: 1000, opacity: 0.38 }]} />
-      <Stage3D camera={[0, 2.1, 12.6]} target={[0, 1.95, 0]}>
+      <Stage3D
+        shot={handheld(
+          {
+            pos: orbit([0, 0, 0], interpolate(f, [0, 150], [-0.4, 0.3], clamp), interpolate(f, [0, 150], [12, 13], clamp), interpolate(f, [0, 150], [1.6, 2.6], clamp)),
+            target: [0, 1.95, 0],
+            fov: 30,
+            roll: 0,
+          },
+          f,
+          0.5,
+        )}
+      >
+        <Floor spots={[{ x: -1.9, color: C.orange }, { x: 1.9, color: C.green }]} />
         <Donny pose={donny} position={[-1.9, 0, 0]} />
         <Noah pose={noah} position={[1.9, 0, 0]} badgeGlow={1} />
       </Stage3D>

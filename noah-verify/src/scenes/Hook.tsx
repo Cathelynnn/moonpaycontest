@@ -1,37 +1,49 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring } from "remotion";
-import { ApeButton } from "../components/ApeButton";
+import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { Backdrop } from "../components/Backdrop";
 import { Flash, Label, Scanlines } from "../components/Fx";
 import { Headline } from "../components/Headline";
 import { HypeChart } from "../components/HypeChart";
+import { Button3D } from "../three/Button3D";
+import { handheld, shot } from "../three/camera";
 import { Donny } from "../three/Donny";
+import { Floor } from "../three/Floor";
 import { POSES, alive, full, mix } from "../three/pose";
 import { Stage3D } from "../three/Stage3D";
-import { C, FPS } from "../theme";
+import { C } from "../theme";
 
 export const FREEZE = 22;
-export const BUTTON = { x: 905, y: 470 };
+export const DONNY_X = -2.1;
+export const BUTTON_POS: [number, number, number] = [-1.05, 1.82, 0.9];
+
+// Camera for the hook: wide high angle swooping into a low, tilted close-up as the button is pressed,
+// then a slow creep while the image is frozen.
+export const hookShot = (t: number) =>
+  shot(t, [
+    { f: 0, pos: [2.8, 3.1, 10.5], target: [-1.2, 1.8, 0], roll: 0.05 },
+    { f: FREEZE, pos: [0.5, 1.3, 5.4], target: [-1.25, 1.9, 0.3], roll: -0.07, ease: Easing.out(Easing.cubic) },
+    { f: 90, pos: [0.3, 1.35, 4.7], target: [-1.15, 1.9, 0.3], roll: -0.09, ease: (x) => x },
+  ]);
 
 // The hook as a pure function of `t`, so the rewind scene can play it backwards.
+// showText=false is the rewind pass: no text, label or flash.
 export const HookView: React.FC<{ t: number; showText?: boolean }> = ({ t, showText = true }) => {
-  // showText=false is the rewind pass: no text and no flash
   const live = Math.min(t, FREEZE);
   const frozen = t >= FREEZE;
   const reach = interpolate(live, [4, FREEZE], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const pose = alive(mix(full(POSES.hype), full(POSES.press), reach), live);
-  const press = interpolate(t, [FREEZE - 3, FREEZE], [1, 0.88], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const shake = frozen ? interpolate(t, [FREEZE, FREEZE + 8], [14, 0], { extrapolateRight: "clamp" }) * Math.sin(t * 3) : 0;
-  const push = interpolate(live, [0, FREEZE], [10.5, 9.6]);
+  const press = interpolate(t, [FREEZE - 3, FREEZE], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const cam = frozen ? hookShot(t) : handheld(hookShot(t), t, 1.2);
   return (
-    <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
+    <AbsoluteFill>
       <AbsoluteFill style={{ filter: frozen ? "saturate(0.45) brightness(0.8)" : undefined }}>
-        <Backdrop base="#120B07" glows={[{ x: 560, y: 520, color: C.orange, size: 1100, opacity: 0.32 }]} dust={!frozen} />
-        <HypeChart progress={interpolate(live, [0, FREEZE], [0.55, 1])} color={C.orange} />
-        <Stage3D camera={[-0.4, 1.7, push]} target={[-0.4, 1.5, 0]}>
-          <Donny pose={pose} position={[-2.1, 0, 0]} />
+        <Backdrop base="#120B07" glows={[{ x: 700, y: 520, color: C.orange, size: 1300, opacity: 0.32 }]} dust={!frozen} />
+        <HypeChart progress={interpolate(live, [0, FREEZE], [0.55, 1])} color={C.orange} opacity={0.35} />
+        <Stage3D shot={cam}>
+          <Floor spots={[{ x: DONNY_X, color: C.orange }]} />
+          <Donny pose={pose} position={[DONNY_X, 0, 0]} />
+          <Button3D position={BUTTON_POS} press={press} />
         </Stage3D>
-        <ApeButton x={BUTTON.x} y={BUTTON.y} scale={press * spring({ frame: live, fps: FPS, config: { damping: 12 } })} />
       </AbsoluteFill>
       {frozen && (
         <>

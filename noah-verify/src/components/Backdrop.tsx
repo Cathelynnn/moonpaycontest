@@ -5,10 +5,12 @@ import { C } from "../theme";
 type Glow = { x: number; y: number; color: string; size?: number; opacity?: number };
 
 // Dark stage: tinted gradient + soft glows behind the mascots + floor + grain + vignette + dust.
-export const Backdrop: React.FC<{ base?: string; glows: Glow[]; dust?: boolean }> = ({
+export const Backdrop: React.FC<{ base?: string; glows: Glow[]; dust?: boolean; floor?: boolean; shift?: number }> = ({
   base = C.bg,
   glows,
   dust = true,
+  floor = false,
+  shift = 0,
 }) => {
   const frame = useCurrentFrame();
   return (
@@ -18,7 +20,7 @@ export const Backdrop: React.FC<{ base?: string; glows: Glow[]; dust?: boolean }
           key={i}
           style={{
             position: "absolute",
-            left: g.x - (g.size ?? 900) / 2,
+            left: g.x + shift - (g.size ?? 900) / 2,
             top: g.y - (g.size ?? 900) / 2,
             width: g.size ?? 900,
             height: g.size ?? 900,
@@ -28,8 +30,8 @@ export const Backdrop: React.FC<{ base?: string; glows: Glow[]; dust?: boolean }
           }}
         />
       ))}
-      {/* floor */}
-      <div
+      {/* floor (only for scenes without a 3D floor) */}
+      {floor && <div
         style={{
           position: "absolute",
           left: 0,
@@ -39,7 +41,7 @@ export const Backdrop: React.FC<{ base?: string; glows: Glow[]; dust?: boolean }
           background: "linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 60%)",
           borderTop: "1px solid rgba(255,255,255,0.07)",
         }}
-      />
+      />}
       {dust &&
         new Array(40).fill(0).map((_, i) => {
           const x = random(`x${i}`) * 1920;
