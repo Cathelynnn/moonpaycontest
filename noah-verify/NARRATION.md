@@ -1,25 +1,35 @@
-# Sucked into The Nest: narration (ElevenLabs)
+# Sucked into The Nest: dialogue (ElevenLabs)
 
-Narrator: DONNYSZN (first person). Target length: 60 s.
-
-## Voice (ElevenLabs → Voice Design)
-> Young man in his early twenties, chill and laid-back, slightly husky, Gen-Z storyteller telling a crazy late-night story to a friend. Calm, a little deadpan, with genuine surprise in the wild moments. Clear English, natural pace, not announcer-like.
-
+Two voices: DONNY (asks) and NOAH (explains). Target length: 60 s.
 Model: **Eleven v3** (supports the [tags]). Stability: **Natural**.
-Export **one file per line**, named by its number: `01.mp3`, `02.mp3`, ...
+Export **one file per line**, named by its code: `D01.mp3`, `N01.mp3`, ...
 
-## Lines
+## Voices (ElevenLabs → Voice Design)
+**DONNY**
+> Young man in his early twenties, chill and laid-back, slightly husky, Gen-Z. Deadpan and relaxed, gets genuinely surprised and curious in the wild moments. Clear English, natural pace.
+
+**NOAH**
+> Small playful alien creature, slightly raspy and quick, mischievous but warm and wise. Expressive, a little whispery when mysterious, confident when explaining. Cute but not childish, not scary.
+
+## Script
 | # | Scene | Line |
 |---|---|---|
-| 01 | Room | [tired, low] 3 AM. Another coin pumping. [slight grin] My finger was already on the button. |
-| 02 | Freeze | [serious, slow] Pause. [beat] This is where most people lose money. |
-| 03 | Glitch | [unsettled] Then my screen… [whispers] looked back at me. |
-| 04 | Sucked in | [startled] And it pulled me in! |
-| 05 | The Nest | [amazed] I landed in a place called The Nest. [amused] And met this little guy… NOAH. |
-| 06 | Scout | [surprised] He didn't tell me to buy anything. He opened Scout. Free, no wallet needed. And checked my coin. |
-| 07 | Red flags | [deadpan, counting] Mint still active. One wallet holding sixty-two percent. No liquidity lock. |
-| 08 | Ask | [curious, half joking] So I asked him… should I buy NOAH, then? |
-| 09 | Self-check | [impressed] He ran Scout on himself. Supply, checked. Mint and freeze, gone. [lower] And the part most projects hide: no verified lock yet. |
-| 10 | Verify | [sincere] Then he said the realest thing I've heard in crypto: [slow] Don't trust us. Verify us. |
-| 11 | Return | [waking up] I woke up back at my desk… [beat] and closed the tab. |
-| 12 | End | [smiling] Always on motion. [beat] Now… always on research. |
+| D01 | Room, 3 AM | [tired, low] 3 AM. Another coin pumping. [grins] Okay… one click. |
+| — | Freeze | (no voice: on-screen text "This is where most people lose money.") |
+| D02 | Screen glitches | [confused] Huh? What's wrong with my… [shouts] WHOA! |
+| D03 | Pulled in / tunnel | [falling scream] Aaaaah! |
+| D04 | Lands in The Nest | [dazed] Ow… where… where am I? |
+| N01 | NOAH appears | [playful, mischievous] Welcome to The Nest, traveler. I'm NOAH. |
+| D05 | | [curious] The Nest? What is this place? |
+| N02 | Islands | [proud] A universe to explore. Research, games, art. |
+| D06 | Sees hologram | [pointing] And what's that thing? |
+| N03 | Scout | [confident] That's Scout. Free token research. No account, no wallet. |
+| N04 | | [mischievous] Let's check the coin you almost bought. |
+| N05 | Red flags | [serious, counting] Mint still active. One wallet holds sixty-two percent. No liquidity lock. |
+| D07 | | [shocked, quiet] Bro… I almost aped into that. |
+| D08 | The ask | [half joking] So… should I buy NOAH, then? |
+| N06 | Self-check | [calm] Let's check us too. Supply: one billion. Mint and freeze: gone. [honest] Lock: not verified yet. |
+| D09 | | [surprised] Wait… you're showing me your weak spot? |
+| N07 | The line | [warm, slow, sincere] Don't trust us. Verify us. |
+| D10 | Back at the desk | [waking up] …Huh. Back at my desk. |
+| D11 | End | [smiling] Always on motion. [beat] Now… always on research. |
