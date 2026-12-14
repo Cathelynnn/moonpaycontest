@@ -86,9 +86,18 @@ save("ting.wav", bell, 0.6)
 d = 1.5; f = 200 + 1800 * (t(d) / d) ** 2; ph = 2 * np.pi * np.cumsum(f) / SR
 save("riser.wav", (np.sin(ph) * 0.3 + hp(noise(d), 3000) * 0.5) * (t(d) / d) ** 2, 0.5)
 
+# room hum: low fan drone with faint city noise
+d = 8.0; tt = t(d)
+hum = np.sin(2 * np.pi * 60 * tt) * 0.3 + np.sin(2 * np.pi * 120 * tt) * 0.15 + lp(noise(d), 400) * 0.5
+save("hum.wav", hum * env(d, 1.0, 1.0), 0.35)
+# suck: rising vacuum whoosh into the screen
+d = 2.0; f = 80 + 900 * (t(d) / d) ** 3; ph = 2 * np.pi * np.cumsum(f) / SR
+suck = (np.sin(ph) * 0.4 + (lp(noise(d), 1500) * (1 - t(d) / d) + lp(noise(d), 6000) * (t(d) / d)) * 0.8) * (t(d) / d) ** 1.5
+save("suck.wav", suck * env(d, 0.05, 0.08), 0.9)
+
 # ---------- MUSIC ----------
 # Minimal lo-fi bed, 96 BPM, Am - F - C - G, soft pad + plucky keys + light drums.
-BPM = 96; beat = 60 / BPM; bars = 18; L = int(SR * beat * 4 * bars)
+BPM = 96; beat = 60 / BPM; bars = 22; L = int(SR * beat * 4 * bars)
 mus = np.zeros((L, 2))
 chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
 def add(buf, x, start, pan=0.0, g=1.0):

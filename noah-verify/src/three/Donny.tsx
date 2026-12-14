@@ -42,7 +42,7 @@ const fringe = [-0.3, -0.15, 0.0, 0.15, 0.3].map((x, i) => ({
   rz: x * 0.7,
 }));
 
-export const Donny: React.FC<{ pose: Pose; position?: [number, number, number]; scale?: number }> = ({ pose, position = [0, 0, 0], scale = 1 }) => {
+export const Donny: React.FC<{ pose: Pose; position?: [number, number, number]; scale?: number; lens?: string }> = ({ pose, position = [0, 0, 0], scale = 1, lens }) => {
   const tex = useTextures();
   const upperArm = useMemo(() => G.capsule(0.085, 0.32), []);
   const foreArm = useMemo(() => G.capsule(0.078, 0.28), []);
@@ -118,7 +118,7 @@ export const Donny: React.FC<{ pose: Pose; position?: [number, number, number]; 
             {[-1, 1].map((s) => (
               <group key={s} position={[s * 0.2, -0.02, 0.57]} rotation={[0, s * 0.25, 0]}>
                 <Part geo={G.torus} color={WHITE} scale={[0.16, 0.14, 0.4]} outline={0.008} />
-                <Part geo={G.disc} color="#0c0c12" glossy position={[0, 0, 0.0]} scale={[0.155, 0.135, 1]} outline={0} />
+                <Part geo={G.disc} color={lens ?? "#0c0c12"} glossy position={[0, 0, 0.0]} scale={[0.155, 0.135, 1]} outline={0} emissive={lens} emissiveIntensity={lens ? 0.8 : 0} />
                 <Part geo={G.disc} color="#ffffff" position={[-0.05, 0.05, 0.01]} scale={[0.03, 0.025, 1]} outline={0} transparent opacity={0.6} />
               </group>
             ))}
