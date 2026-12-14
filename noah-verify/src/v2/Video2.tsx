@@ -18,35 +18,36 @@ const VIEWS: Record<SceneId, React.FC> = {
   back: Back,
 };
 
-// [global frame, file, volume]
-const SFX: [number, string, number][] = [
-  [0, "hum", 0.6],
-  [40, "type", 0.35],
-  [160, "click", 0.8],
-  [168, "freeze", 1],
-  [222, "glitch", 0.7],
-  [262, "glitch", 0.5],
-  [286, "suck", 0.9],
-  [326, "whoosh", 0.9],
-  [345, "riser", 0.5],
-  [390, "whoosh", 0.7],
-  [410, "land", 1],
-  [500, "pop", 0.8],
-  [812, "pop", 0.6],
-  [990, "type", 0.6],
-  [1052, "flag", 0.7],
-  [1098, "flag", 0.7],
-  [1151, "flag", 0.7],
-  [1362, "type", 0.6],
-  [1401, "check", 0.7],
-  [1460, "check", 0.7],
-  [1516, "warn", 0.8],
-  [1640, "riser", 0.5],
-  [1710, "ting", 0.8],
-  [1749, "rewind", 0.7],
-  [1767, "land", 0.6],
-  [1800, "click", 0.8],
-  [1860, "ting", 0.6],
+// [global frame, file, volume, frames] — ElevenLabs SFX in public/sfx, a few synth ones in public/audio
+const SFX: [number, string, number, number][] = [
+  [0, "sfx/room", 1, 330],
+  [40, "sfx/keys", 0.8, 100],
+  [156, "sfx/click1", 0.8, 20],
+  [168, "sfx/boom", 0.55, 120],
+  [222, "sfx/glitch", 0.55, 60],
+  [262, "sfx/glitch", 0.45, 60],
+  [286, "sfx/vacuum", 0.75, 150],
+  [306, "sfx/flight", 0.65, 112],
+  [409, "sfx/land", 0.6, 60],
+  [500, "sfx/pop", 0.5, 80],
+  [812, "sfx/pop", 0.4, 80],
+  [950, "sfx/holo", 1, 90],
+  [990, "sfx/scan", 1, 62],
+  [1052, "sfx/neg", 0.45, 30],
+  [1098, "sfx/neg", 0.45, 30],
+  [1151, "sfx/neg", 0.45, 30],
+  [1335, "sfx/holo", 1, 90],
+  [1362, "sfx/scan", 1, 40],
+  [1397, "sfx/pos", 1, 50],
+  [1456, "sfx/pos", 1, 50],
+  [1513, "sfx/caution", 1, 30],
+  [1672, "sfx/riser", 0.5, 60],
+  [1710, "audio/ting", 0.7, 60],
+  [1718, "sfx/reverse", 0.6, 60],
+  [1760, "sfx/room", 1, 220],
+  [1767, "sfx/land", 0.35, 40],
+  [1800, "sfx/click2", 0.8, 25],
+  [1784, "sfx/logo", 0.6, 196],
 ];
 
 const MUSIC_START = SCENES.arrive[0];
@@ -83,9 +84,9 @@ export const Video2: React.FC = () => (
         <Audio src={staticFile(`voice/${c.id}.wav`)} volume={1} />
       </Sequence>
     ))}
-    {SFX.map(([at, file, vol], i) => (
-      <Sequence key={i} from={at} durationInFrames={file === "hum" ? 300 : 75} name={`sfx ${file}`}>
-        <Audio src={staticFile(`audio/${file}.wav`)} volume={vol} />
+    {SFX.map(([at, file, vol, len], i) => (
+      <Sequence key={i} from={at} durationInFrames={len} name={`sfx ${file}`}>
+        <Audio src={staticFile(`${file}.wav`)} volume={(f) => vol * interpolate(f, [len - 8, len], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
       </Sequence>
     ))}
   </AbsoluteFill>
