@@ -17,3 +17,5 @@ import fs from "node:fs";
 const localShell = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 if (fs.existsSync(localShell)) Config.setBrowserExecutable(localShell);
 Config.setOverwriteOutput(true);
+// WebGL without a GPU: SwiftShader via ANGLE.
+Config.setChromiumOpenGlRenderer("swangle");

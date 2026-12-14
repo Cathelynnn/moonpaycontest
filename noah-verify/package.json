@@ -11,11 +11,15 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.549",
+    "@remotion/three": "4.0.549",
     "@remotion/transitions": "4.0.549",
+    "@types/three": "^0.187.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.549"
+    "remotion": "4.0.549",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.549",
