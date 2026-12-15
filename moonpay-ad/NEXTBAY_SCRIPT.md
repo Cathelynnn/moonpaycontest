@@ -1,147 +1,71 @@
-# NEXT Bay: tutorial ad, about 100 s (creator entry, NEXT Bay Content Contest on X)
+# NEXT Bay: tutorial ad, 2:18 (creator entry, NEXT Bay Content Contest on X)
 
-This is a **creator ad**, not an official NEXT Bay or LINE NEXT ad. The end card says so.
-Every step and number below comes from nextbay.games/id: the homepage, the in-site FAQ and transaction guide (read on 15 Dec 2026), and the contest guide. Nothing is invented.
+This is a **creator ad**, not an official NEXT Bay or LINE NEXT ad, and the end card says so.
+Every step and number comes from nextbay.games/id: the homepage, the in-site FAQ and transaction guide (read on 15 Dec 2026), and the contest guide.
 
-- **Format:** 1920×1080 (16:9), 24 fps, about 1:40. X allows up to 2:20 for regular accounts.
-- **Language:** Indonesian narration, with Indonesian captions on screen.
-- **Tone:** casual, like a gamer friend walking you through it. Clear and paced, never shouty.
-- **Structure:** a hook built from rant posts, then NEXT Bay, then how to sign up, how to buy and how to sell, safety tips, and a closing CTA. Each tutorial part has a big chapter title (**DAFTAR**, **BELI** and **JUAL**), so viewers can follow along.
+- **Format:** 1920×1080 (16:9), 24 fps, 2:18.5. That is under X's 2:20 limit for non-Premium accounts.
+- **Language:** English narration (ElevenLabs v3, voice "Alan – Deep & Smooth Commercial Narrator"), with burned-in English captions.
+- **Structure:**
+  1. Hook: fictional rant posts about scams
+  2. Meet NEXT Bay
+  3. Step 1: **SIGN UP**
+  4. Step 2: **BUY**
+  5. Step 3: **SELL**
+  6. Pro tips
+  7. End card
+- **Visuals:** mock-ups of the site's flow, redrawn in our own style. They are not screenshots, and the official logo file is not used.
 
-The visuals are **mock-ups** of the site's flow, redrawn in our own style. They are not real screenshots and do not use the official logo.
+## Narrator script (as recorded, ElevenLabs v3 audio tags)
 
----
+| File | Section | Text |
+|---|---|---|
+| vo_0 | Hook | [sighs] Another day... another scam. [pause] [frustrated] Paid up front, and the item never came. [disbelief] Bought an account... and the seller just... took it back. [pause] [serious, slowly] If you don't want to be next... |
+| vo_1 | Meet NEXT Bay | [excited] Meet NEXT Bay! A marketplace where gamers buy and sell game items, player to player. [pause] [upbeat] Game currency, items, accounts, even boosting. It's all here. [pause] [confident, slower] And here's the best part: your payment is held safely until the deal is done. [playful] So no seller can run off with your money. |
+| vo_2 | Sign up | [energetic] Step one: sign up! [friendly] It's easy, and there's no new password to remember. [pause] [casual] Just log in with an account you already have: Google, LINE, or Apple. [pause] [calm] Accept the terms, then set a recovery password and a passcode. [pleased] That's when your Unifi wallet is created, automatically. [pause] [serious] Last step: confirm your country. [warning] Double-check it, because you can't change it later. [pause] [lighthearted] Want deal alerts on Telegram or Discord? You can turn them on, but it's totally optional. |
+| vo_3 | Buy | [excited] Now, let's buy something! [pause] [casual] Find your game and pick the item you want. [curious] Not sure yet? Chat with the seller before you pay. [pause] [confident] Hit Pay. Use USDT with Unifi Pay, or cash and card, depending on your country. [friendly reminder] Just finish within thirty minutes. [pause] [calm] The seller sends your item through chat. [reassuring] Not delivered in three days? The deal is cancelled, and you're refunded automatically. [pause] [happy] Got it? Check it, then tap Confirm purchase. [satisfied] Only then does the money go to the seller. |
+| vo_4 | Sell | [enthusiastic] Want to sell? Tap Post listing! [pause] [casual] Choose your game and server, then pick a type: currency, item, account, or boosting. [pause] [steady] Add your price, quantity, title, description, and photos. [pleased] Post it, and your listing stays up until you take it down. [pause] [excited] Got a buyer? Send the item through chat. [pause] [confident] Once the buyer confirms, or three days after you've delivered, just tap Claim settlement. [happy] The funds go straight to your wallet. [pause] [impressed] And right now, seller fees are... zero percent. [grinning] You keep your full sale price. |
+| vo_5 | Tips | [helpful] Can't find what you're looking for? Post a buy request, [playful] and let sellers come to you. [pause] [serious, lower voice] One more thing: for boosting, never share your game ID or password with anyone. [firm] Report it right away. |
+| vo_6 | Closing | [warm] NEXT Bay. [pause] [proud] Zero percent buyer fees. Zero percent seller fees. [pause] [smiling, confident] Buy and sell game items... worry-free. |
 
-## Narrator script
+## Facts used, from nextbay.games
 
-### 0 · Hook: rant posts (0:00 – 0:09)
+- **Sign-up:** you log in with an SNS account through Unifi: Google, LINE, Naver, Kakao or Apple. You set a recovery password and a passcode, and the Unifi Wallet is created and connected at login. Your country is set once and can't be changed. Telegram and Discord alerts are optional.
+- **Buying:**
+  - You can chat with the seller before paying.
+  - You pay with USDT through Unifi Pay, or with cash or card depending on your country. The payment screen expires after 30 minutes.
+  - If the seller doesn't deliver within 72 hours, the deal is cancelled and refunded automatically.
+  - Confirming the purchase completes the deal. If you don't confirm within 72 hours, the purchase is confirmed automatically.
+- **Selling:**
+  - A listing needs a game, server, type, price, quantity, title, description and photos. It stays up until the seller takes it down.
+  - Settlement can be claimed after the buyer confirms, or 72 hours after delivery.
+  - The seller fee is 0% for deals paid on or after 8 Oct 2026.
+  - For account sales, settlement is held for 14 days after the purchase is confirmed.
+- **Buyer fee:** 0%, per the homepage. Cash and card payments may include a payment fee depending on the country, and this is noted on the end card.
+- **Buy requests:** you can post one when no listing matches.
+- **Boosting:** never share your ID or password.
 
-| # | Line | Delivery | Visual |
-|---|---|---|---|
-| 1 | **Lagi-lagi… ada yang ketipu.** | Low and tired. | An X-style feed scrolls and rant posts pile up (see "Intro: rant posts"). |
-| 2 | **Udah transfer, item nggak dateng. Beli akun… eh, ditarik lagi sama penjualnya.** | Frustrated, empathetic. | The feed speeds up. Posts blur and the 😭 and 💀 counters climb. |
-| 3 | **Kalau kamu nggak mau jadi yang berikutnya…** | A hanging pause. | The feed freezes, zooms in on one post, then glitches to black. |
+## Compliance (contest rules)
 
-### 1 · Meet NEXT Bay (0:09 – 0:22)
+- The end card shows **@nextbay_games**, and the post caption must mention it too.
+- The end card includes this disclaimer: *"Creator content for the NEXT Bay Content Contest on X · not an official NEXT Bay or LINE NEXT ad."*
+- The rant posts in the hook are fictional, with made-up handles, and are labelled "DRAMATIZATION · FICTIONAL POSTS".
+- No game logos or art are used. Competitors are not named.
 
-| # | Line | Delivery | Visual |
-|---|---|---|---|
-| 4 | **Kenalin: NEXT Bay. Marketplace jual beli item game antar pemain.** | Bright and lifted. | Hard cut to light. The "NEXT Bay" title snaps in. |
-| 5 | **Mata uang game, item, akun, sampai jasa boosting. Semua ada.** | Rhythmic. | Four category tiles pop in. |
-| 6 | **Dan yang paling penting: uangmu ditahan aman sampai transaksi selesai. Jadi penjual nggak bisa kabur bawa duit.** | Slower and firm. This is the key line. | A coin flies into a vault that locks. The label "Rekber / Escrow" appears. |
+## Post caption (draft)
 
-### 2 · DAFTAR: how to sign up (0:22 – 0:42)
-
-| # | Line | Delivery | Visual |
-|---|---|---|---|
-| 7 | **Pertama, daftar dulu. Gampang, nggak perlu bikin password baru.** | Chapter energy. | The title **DAFTAR** slams in, with the label "Langkah 1". |
-| 8 | **Login pakai akun yang udah kamu punya: Google, LINE, atau Apple.** | Easy, light. | A mock login card shows three buttons: Google, LINE and Apple. A cursor taps Google. |
-| 9 | **Setujui ketentuannya, terus bikin password pemulihan sama passcode. Di sini dompet Unifi kamu otomatis dibuat.** | Steady, step by step. | A checklist ticks off: ✓ Setujui ketentuan, ✓ Password pemulihan, ✓ Passcode. A wallet icon pops in with "Dompet Unifi dibuat". |
-| 10 | **Terakhir, konfirmasi negaramu. Cek baik-baik ya, soalnya nggak bisa diganti.** | A friendly warning. Slight stress on "nggak bisa diganti". | A country picker shows Indonesia, with a small ⚠️ that reads "Tidak bisa diubah setelah dikonfirmasi". |
-| 11 | **Mau notifikasi transaksi lewat Telegram atau Discord? Bisa, tapi opsional.** | Quick aside. | Two toggles appear for Telegram and Discord, then a "Lewati" button. |
-
-### 3 · BELI: how to buy (0:42 – 1:05)
-
-| # | Line | Delivery | Visual |
-|---|---|---|---|
-| 12 | **Sekarang, cara beli.** | Chapter energy. | The title **BELI** slams in, with the label "Langkah 2". |
-| 13 | **Cari game-nya, pilih item yang kamu mau. Masih ragu? Chat penjualnya dulu sebelum bayar.** | Casual. | A search bar types "MIR4". A listing grid appears, one listing is tapped, and a chat bubble pops up: "Masih ready, bang?" |
-| 14 | **Tekan Bayar. Bisa pakai USDT lewat Unifi Pay, atau tunai dan kartu, tergantung negara. Selesaikan dalam tiga puluh menit, ya.** | Clear. | A payment sheet shows "USDT (Unifi Pay)" and "Tunai/Kartu", plus a 30:00 timer chip. A tap on [Bayar] fills a progress ring. |
-| 15 | **Penjual kirim itemnya lewat chat. Kalau dalam tiga hari belum dikirim? Transaksi batal, uangmu balik otomatis.** | The reassuring line. | The chat shows "Item sudah dikirim 📦". A side panel shows a 72-hour clock with "Belum dikirim → refund otomatis". |
-| 16 | **Udah masuk? Cek, terus tekan Konfirmasi pembelian. Baru deh uangnya diteruskan ke penjual.** | Satisfying landing. | A [Konfirmasi pembelian] tap, a big ✓, and the coin leaves the vault toward the seller. |
-
-### 4 · JUAL: how to sell (1:05 – 1:28)
-
-| # | Line | Delivery | Visual |
-|---|---|---|---|
-| 17 | **Mau jualan? Tekan Pasang listing.** | Chapter energy. | The title **JUAL** slams in, with the label "Langkah 3". A cursor taps [Pasang listing]. |
-| 18 | **Pilih game dan servernya, pilih jenisnya: mata uang, item, akun, atau boosting.** | Step by step. | A form shows a game dropdown, a server dropdown and four category chips. |
-| 19 | **Isi harga, jumlah, judul, deskripsi, sama fotonya. Pasang, dan listingmu langsung tampil sampai kamu turunin sendiri.** | Steady. | The form fields fill in, then [Pasang] and the toast "Listing tampil". |
-| 20 | **Ada yang beli? Kirim itemnya lewat chat.** | Quick. | A notification reads "Pesanan baru!". The chat shows a 📦 being sent. |
-| 21 | **Begitu pembeli konfirmasi, atau tiga hari setelah item kamu kirim, tinggal tekan Klaim settlement. Dananya masuk ke dompetmu.** | Rewarding. | A [Klaim settlement] tap and USDT flying into the wallet. |
-| 22 | **Dan sekarang biaya penjualnya nol persen. Harga jual kamu, kamu terima penuh.** | Light emphasis on "nol persen". | A big "0%" with the label "Biaya penjual". |
-
-### 5 · Tips (1:28 – 1:36)
-
-| # | Line | Delivery | Visual |
-|---|---|---|---|
-| 23 | **Nggak nemu item yang kamu cari? Pasang permintaan beli, biar penjual yang nyamperin.** | A handy tip. | A "0 hasil" screen and a [Pasang permintaan beli] button. Offer cards slide in. |
-| 24 | **Satu lagi: buat boosting, jangan pernah kasih ID atau password game kamu ke siapa pun. Langsung laporin.** | Serious but kind. | A 🔒 icon with "ID & password = rahasia". A crossed-out login card. |
-
-### 6 · Closing (1:36 – 1:42)
-
-| # | Line | Delivery | Visual |
-|---|---|---|---|
-| 25 | **NEXT Bay. Biaya beli nol persen, biaya jual nol persen. Jual beli item game, tanpa was-was.** | Warm and final. | The end card shows "NEXT Bay", "0% biaya beli · 0% biaya jual", "nextbay.games" and "@nextbay_games". |
-
-That is about 330 words in total, at around 2.6 words per second for conversational Indonesian, so roughly 1:40 with pauses.
-
-**Pronunciation:**
-- **NEXT Bay** is said "nekst bei", as in English.
-- **Unifi** is said "YU-ni-fai".
-- **USDT** is read as letters: "yu-es-di-ti".
-- **Boosting** is said "BUS-ting".
-- **Settlement** is said "SET-el-men".
-
-## On-screen footnotes (small text, for accuracy)
-
-- On the "Biaya beli 0%" shots: *"Pembayaran tunai/kartu bisa dikenai biaya pembayaran, tergantung negara."*
-- With line 14: *"Metode pembayaran berbeda di tiap negara."*
-- With line 21: *"Transaksi akun: settlement ditahan 14 hari setelah konfirmasi pembelian."*
-- With line 16: *"Tidak ditekan dalam 72 jam = konfirmasi otomatis."*
-- Line 8 lists Google, LINE and Apple on screen. The site also lists Naver and Kakao, which are shown as small icons.
-
-## Intro: rant posts (fictional, dramatized)
-
-The posts are **made-up examples**, not real people's posts. The handles are fictional, the avatars are plain colour circles with initials, and the card is a generic social-post style, not a copy of X's interface. A small label in the corner reads *"Ilustrasi"*.
-
-| Handle (fictional) | Post |
-|---|---|
-| @rendy.grind | udah tf 500rb buat diamond, chat langsung diblok 😭 |
-| @mitaa_exe | beli akun sultan, 2 hari kemudian ditarik lagi sama penjualnya. kapok bgt |
-| @kevz.rpg | ternyata ada rekber abal-abal juga… ilang 1,2jt 💀 |
-| @nadiaplays | ada yg pernah ketipu jual item? udah kirim item, duitnya ga pernah masuk |
-| @bayu_afk | tolong lah, masa tiap beli item harus deg-degan |
-
-After these five, more cards flash past blurred.
-
-## Voice (ElevenLabs)
-
-- **Model:** Eleven Multilingual v2, or v3, which supports Indonesian.
-- **Voice Design prompt:**
-  > Young Indonesian male narrator, mid-20s, friendly and confident, casual Jakarta accent, clear diction, warm mid-low voice, speaks like a gamer walking a friend through an app, natural pacing, not shouty, studio quality.
-- **Settings:** Stability about 45%, Similarity about 75%, Style about 20%.
-- The script is long, so **generate one file per section** (0 to 6, seven files). Put a blank line between lines within each file. I'll cut them by silence detection.
-- Save them as `public/nextbay/vo_0.mp3` … `vo_6.mp3`.
-
-## Sound design (synthesized by me, no licensed samples)
-
-| Part | Sound |
-|---|---|
-| Hook | A low tense pad, a "tuk" per post, and notification pings that speed up, then silence and a glitch "dzzt" |
-| Meet NEXT Bay | A whoosh and riser into the hard cut. The upbeat lo-fi/pop beat starts. Pops on the tiles, then a coin "cling" and a vault "klak". |
-| Chapter titles | A short "slam" hit on **DAFTAR**, **BELI** and **JUAL** |
-| Tutorial steps | Soft UI taps, a check-mark chime per step, and a typing tick in the search bar and chat |
-| 0% moments | A bass drop and impact |
-| Tips | The beat drops to half-time, with a soft "ding" on each tip |
-| Closing | The beat returns, then a logo shimmer, a resolve and a fade |
-
-The music ducks about 6 dB under the narrator. The beat plays quieter during the tutorial sections so the steps stay clear.
-
-## On-screen compliance (contest rules)
-
-- The end card shows **@nextbay_games**, and the post caption mentions it too. The mention is required.
-- A small line on the end card reads: *"Konten kreator untuk NEXT Bay Content Contest · bukan iklan resmi"*.
-- The official NEXT Bay logo file is not used. The wordmark is set in our own type, and the UI is redrawn as mock-ups.
-- Game names appear as plain text only, with no game logos or art.
-- Competitors are not named.
-- The rant posts in the intro are fictional and labelled *"Ilustrasi"*. No real accounts are shown.
-
-## Post caption (draft, to post on X)
-
-> Takut ketipu pas beli item game? 😅 Ini tutorial lengkap pakai @nextbay_games: daftar, beli, sampai jual.
-> ✅ Uang ditahan aman sampai transaksi selesai
-> ✅ Telat kirim 3 hari = refund otomatis
-> ✅ Biaya beli 0% & biaya jual 0%
-> Cek: nextbay.games
+> Scared of getting scammed when you buy game items? 😅 Here's the full guide to @nextbay_games: sign up, buy and sell.
+> ✅ Your payment is held until the deal is done
+> ✅ Not delivered in 3 days = automatic refund
+> ✅ 0% buyer fees & 0% seller fees
+> nextbay.games
 > #NEXTBay
+
+## How it's built (moonpay-ad/)
+
+| Step | Command | Output |
+|---|---|---|
+| Tighten pauses and apply +3% tempo (pitch kept) | `python3 scripts/nextbay_tighten_vo.py` | `public/nextbay/vo_*.wav` |
+| Word timings, which needs faster-whisper | see `scripts/nextbay_words.json` | |
+| Cue sheet and captions | `python3 scripts/nextbay_cues.py` | `src/nextbay/cues.json` |
+| Music, SFX and mix (synthesized, no samples) | `python3 scripts/nextbay_audio.py` | `public/nextbay/mix.wav` |
+| Video | `npx remotion render NextBayAd out/nextbay_ad.mp4` | composition `NextBayAd`, code in `src/nextbay/` |
